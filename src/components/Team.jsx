@@ -270,7 +270,7 @@ export default function Team() {
 
   return (
     <section id="team" className="section-pad team">
-      <SectionBg variant="particles" />
+      <SectionBg variant="blueprint" />
 
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         {/* section header */}

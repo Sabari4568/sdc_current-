@@ -82,13 +82,10 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* ── global dev texture: micro dot grid ── */
-  background-image:
-    radial-gradient(circle, rgba(41, 121, 255, 0.045) 1px, transparent 1px);
-  background-size: 24px 24px;
 }
 
-/* global scanline overlay — very subtle, just a dev-monitor feel */
+
+/* Subtle scanline overlay — dev-monitor CRT feel, above everything */
 body::before {
   content: '';
   position: fixed;
@@ -98,9 +95,9 @@ body::before {
   background: repeating-linear-gradient(
     0deg,
     transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.018) 2px,
-    rgba(0, 0, 0, 0.018) 4px
+    transparent 3px,
+    rgba(0, 0, 0, 0.015) 3px,
+    rgba(0, 0, 0, 0.015) 4px
   );
 }
 
