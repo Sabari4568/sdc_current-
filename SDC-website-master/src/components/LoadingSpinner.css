@@ -1,0 +1,51 @@
+/* LoadingSpinner Component Styles */
+.spinner-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: #030413;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.spinner-icon {
+  color: #2979ff;
+  filter: drop-shadow(0 0 8px rgba(41, 121, 255, 0.4));
+}
+
+.spin {
+  animation: spin-kf 1s linear infinite;
+}
+
+.spinner-message {
+  font-size: 0.9rem;
+  color: var(--gray-400);
+  font-weight: 600;
+}
+
+.spinner-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--gray-400);
+  font-size: 0.85rem;
+}
+
+@keyframes spin-kf {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,56 @@
+/* ── Global floating particle canvas ─────────────────────────────────────── */
+.dev-texture {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+
+  /*
+   * z-index: 2 — floats ABOVE all section content.
+   * Sections keep their solid backgrounds. Particles appear to hover
+   * gently over the page. pointer-events: none ensures zero interaction
+   * interference with buttons, links, inputs, etc.
+   */
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+
+  /* No CSS background — canvas handles all rendering */
+  background: transparent;
+}
+
+/* ── Corner circuit ornaments ────────────────────────────────────────────── */
+.dev-texture::before,
+.dev-texture::after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.dev-texture::before {
+  top: 18px;
+  left: 18px;
+  width: 48px;
+  height: 48px;
+  border-top: 1px solid rgba(41, 121, 255, 0.18);
+  border-left: 1px solid rgba(41, 121, 255, 0.18);
+  border-radius: 4px 0 0 0;
+  animation: corner-breathe 7s ease-in-out infinite;
+}
+
+.dev-texture::after {
+  bottom: 18px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  border-bottom: 1px solid rgba(0, 212, 245, 0.14);
+  border-right: 1px solid rgba(0, 212, 245, 0.14);
+  border-radius: 0 0 4px 0;
+  animation: corner-breathe 7s ease-in-out infinite reverse;
+}
+
+@keyframes corner-breathe {
+  0%, 100% { opacity: 0.3; }
+  50%       { opacity: 0.9; }
+}

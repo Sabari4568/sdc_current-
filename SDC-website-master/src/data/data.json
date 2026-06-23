@@ -1,0 +1,27 @@
+{
+  "club": {
+    "name": "SDC",
+    "fullName": "Software Development Club",
+    "tagline": "Code. Build. Innovate.",
+    "description": "A community of passionate developers at Karpagam College of Engineering. Building the future, one line of code at a time.",
+    "college": "Karpagam College of Engineering",
+    "logo": "/SDC.png"
+  },
+  "contactInfo": {
+    "email": "sdc@kce.ac.in",
+    "phoneNumbers": [
+      "+91 422 438 2001",
+      "+91 422 438 2002"
+    ],
+    "linkedin": "#",
+    "github": "#",
+    "portfolio": "",
+    "address": "Karpagam College of Engineering, Coimbatore – 641 032, Tamil Nadu"
+  },
+  "socialLinks": {
+    "github": "#",
+    "instagram": "#",
+    "linkedin": "#",
+    "twitter": "#"
+  }
+}
