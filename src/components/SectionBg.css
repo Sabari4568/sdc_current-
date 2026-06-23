@@ -1,0 +1,250 @@
+/* ── BASE ────────────────────────────────────────────────────────────────── */
+.section-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;   /* behind all section content which sits at z-index: 1 */
+}
+
+/* ── Glow-dot particle canvas (shared by all variants) ───────────────────── */
+.section-bg__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   DOT GRID
+─────────────────────────────────────────────────────────────────────────── */
+.section-bg__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(41, 121, 255, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  animation: dots-drift 18s linear infinite;
+}
+
+@keyframes dots-drift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 28px 28px; }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   STATIC GRID
+─────────────────────────────────────────────────────────────────────────── */
+.section-bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(41, 121, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(41, 121, 255, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: grid-pulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes grid-pulse {
+  0%   { opacity: 0.5; }
+  100% { opacity: 1;   }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   ANIMATED GRID  (grid-animated variant)
+─────────────────────────────────────────────────────────────────────────── */
+.section-bg__grid-animated {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(41, 121, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(41, 121, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: grid-drift 22s linear infinite;
+}
+
+@keyframes grid-drift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 48px 48px; }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   BLUEPRINT VARIANT  — dual-layer grid + code snippets
+─────────────────────────────────────────────────────────────────────────── */
+.section-bg__blueprint-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(41, 121, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(41, 121, 255, 0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: grid-drift 30s linear infinite;
+}
+
+/* finer inner grid layer */
+.section-bg__blueprint-grid--fine {
+  background-image:
+    linear-gradient(rgba(0, 180, 216, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 216, 0.04) 1px, transparent 1px);
+  background-size: 15px 15px;
+  animation: grid-drift 40s linear infinite reverse;
+}
+
+/* scrolling code lines */
+.section-bg__code-lines {
+  position: absolute;
+  right: 1.5rem;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.section-bg__code-line {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.62rem;
+  color: rgba(41, 121, 255, 0.13);
+  white-space: nowrap;
+  animation: code-line-fade 8s calc(var(--cli, 0) * 0.65s) ease-in-out infinite;
+  transform: translateX(0);
+}
+
+@keyframes code-line-fade {
+  0%, 100% { opacity: 0;   transform: translateX(10px); }
+  20%, 80%  { opacity: 1;   transform: translateX(0);    }
+  50%       { color: rgba(0, 212, 245, 0.18); }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   HEX GRID VARIANT
+─────────────────────────────────────────────────────────────────────────── */
+.section-bg--hex .section-bg__hex-grid {
+  position: absolute;
+  inset: 0;
+  /* SVG inline hex pattern via data-URI */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 14 L56 42 L28 56 L0 42 L0 14 Z' fill='none' stroke='rgba(41,121,255,0.07)' stroke-width='0.8'/%3E%3Cpath d='M28 56 L56 70 L56 98 L28 112 L0 98 L0 70 Z' fill='none' stroke='rgba(41,121,255,0.07)' stroke-width='0.8'/%3E%3Cpath d='M56 14 L84 0 M56 42 L84 56 M0 14 L-28 0 M0 42 L-28 56' stroke='rgba(0,180,216,0.05)' stroke-width='0.6'/%3E%3C/svg%3E");
+  background-size: 56px 100px;
+  animation: hex-drift 25s linear infinite;
+}
+
+@keyframes hex-drift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 56px 100px; }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   FLOATING DEV CODE SYMBOLS  (shared across variants)
+─────────────────────────────────────────────────────────────────────────── */
+.section-bg__code-symbol {
+  position: absolute;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: clamp(0.85rem, 2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--blue-400, #2979ff);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: symbol-float var(--sdur, 8s) var(--sd, 0s) ease-in-out infinite;
+  user-select: none;
+  pointer-events: none;
+}
+
+.section-bg__code-symbol--dim {
+  font-size: clamp(0.7rem, 1.5vw, 1.1rem);
+  opacity: 0; /* animation handles it */
+}
+
+@keyframes symbol-float {
+  0%   { opacity: 0;    transform: translateY(0)    scale(0.8); }
+  15%  { opacity: 0.14; }
+  50%  { opacity: 0.09; transform: translateY(-20px) scale(1);   }
+  85%  { opacity: 0.14; }
+  100% { opacity: 0;    transform: translateY(0)    scale(0.8); }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   CIRCUIT SVG
+─────────────────────────────────────────────────────────────────────────── */
+.section-bg__circuit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.circuit-line {
+  animation: trace-on 4s ease-in-out infinite alternate;
+}
+
+@keyframes trace-on {
+  0%   { opacity: 0.4; }
+  100% { opacity: 1;   }
+}
+
+.circuit-node {
+  animation: node-pulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes node-pulse {
+  0%   { r: 2.5; fill-opacity: 0.15; }
+  100% { r: 4.5; fill-opacity: 0.45; }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   WAVES SVG
+─────────────────────────────────────────────────────────────────────────── */
+.section-bg__waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 50%;
+  animation: wave-sway 12s ease-in-out infinite alternate;
+}
+
+@keyframes wave-sway {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-2%); }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   FLOATING ORBS  (present on all variants)
+─────────────────────────────────────────────────────────────────────────── */
+.section-bg__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.section-bg__orb--a {
+  width: 400px;
+  height: 400px;
+  top: -120px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(21, 101, 216, 0.14) 0%, transparent 70%);
+  animation: orb-float-a 15s ease-in-out infinite;
+}
+
+.section-bg__orb--b {
+  width: 300px;
+  height: 300px;
+  bottom: -90px;
+  left: -70px;
+  background: radial-gradient(circle, rgba(0, 180, 216, 0.11) 0%, transparent 70%);
+  animation: orb-float-b 18s ease-in-out infinite;
+}
+
+@keyframes orb-float-a {
+  0%, 100% { transform: translate(0, 0) scale(1);    }
+  33%       { transform: translate(-30px, 20px) scale(1.1);  }
+  66%       { transform: translate(20px, -30px) scale(0.95); }
+}
+
+@keyframes orb-float-b {
+  0%, 100% { transform: translate(0, 0) scale(1);    }
+  40%       { transform: translate(25px, -20px) scale(1.05); }
+  70%       { transform: translate(-15px, 25px) scale(0.9);  }
+}

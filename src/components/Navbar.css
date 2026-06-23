@@ -1,0 +1,287 @@
+/* ─── NAVBAR ──────────────────────────────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.2rem 0;
+  transition: all 0.3s ease;
+}
+
+.navbar--scrolled {
+  background: rgba(5, 5, 26, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(94, 163, 255, 0.1);
+  padding: 0.8rem 0;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ── Brand / Logo ─────────────────────────────────────────── */
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar__logo {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  background: transparent;
+  transition: transform 0.3s var(--transition-spring), filter 0.3s ease;
+  filter: drop-shadow(0 0 8px rgba(21, 101, 216, 0.3));
+}
+.navbar__logo:hover {
+  transform: scale(1.08) rotate(4deg);
+  filter: drop-shadow(0 0 14px rgba(0, 180, 216, 0.5));
+}
+
+.navbar__brand-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.navbar__brand-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.navbar__brand-sub {
+  font-size: 0.62rem;
+  color: var(--gray-400);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 500;
+  line-height: 1;
+  margin-top: 3px;
+}
+
+/* ── Desktop links ────────────────────────────────────────── */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin-left: auto;
+}
+
+.navbar__link {
+  position: relative;
+  background: none;
+  border: none;
+  color: var(--gray-300);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  border-radius: 8px;
+}
+
+.navbar__link:hover {
+  color: var(--white);
+}
+
+.navbar__link--active {
+  color: var(--blue-300) !important;
+}
+
+.navbar__link-underline {
+  position: absolute;
+  bottom: 4px;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 2px;
+  background: var(--gradient-accent);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.navbar__link:hover .navbar__link-underline,
+.navbar__link--active .navbar__link-underline {
+  transform: scaleX(1);
+}
+
+/* ── CTA ────────────────────────────────────────────────────── */
+.navbar__cta {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  padding: 0.55rem 1.25rem;
+  flex-shrink: 0;
+}
+
+/* ── Mobile hamburger toggle ──────────────────────────────── */
+.navbar__mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(21, 101, 216, 0.08);
+  border: 1px solid rgba(94, 163, 255, 0.25);
+  color: var(--blue-300);
+  border-radius: 10px;
+  padding: 0.5rem;
+  cursor: pointer;
+  margin-left: auto;
+  width: 42px;
+  height: 42px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.navbar__mobile-toggle:hover {
+  background: rgba(21, 101, 216, 0.18);
+  border-color: rgba(94, 163, 255, 0.45);
+}
+
+/* ── Mobile overlay ───────────────────────────────────────── */
+.navbar__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1098;
+  background: rgba(5, 5, 26, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* ── Mobile drawer ────────────────────────────────────────── */
+.navbar__drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1099;
+  width: min(320px, 85vw);
+  background: rgba(8, 8, 40, 0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-left: 1px solid rgba(94, 163, 255, 0.12);
+  box-shadow: -8px 0 50px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.navbar__drawer-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1.25rem 1.25rem;
+  border-bottom: 1px solid rgba(94, 163, 255, 0.08);
+  position: relative;
+}
+
+.navbar__drawer-logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.navbar__drawer-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--gray-400);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.navbar__drawer-close:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--white);
+}
+
+.navbar__drawer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1.25rem 0.75rem;
+  flex: 1;
+}
+
+.navbar__drawer-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--gray-300);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  border-radius: 12px;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+.navbar__drawer-link:hover,
+.navbar__drawer-link.active {
+  background: rgba(21, 101, 216, 0.12);
+  color: var(--blue-300);
+}
+.navbar__drawer-link.active {
+  font-weight: 700;
+}
+
+.navbar__drawer-link-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue-400);
+  flex-shrink: 0;
+  opacity: 0.4;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.navbar__drawer-link:hover .navbar__drawer-link-dot,
+.navbar__drawer-link.active .navbar__drawer-link-dot {
+  opacity: 1;
+  transform: scale(1.4);
+  background: var(--cyan-400);
+}
+
+.navbar__drawer-cta {
+  padding: 1rem 1.25rem 2rem;
+  border-top: 1px solid rgba(94, 163, 255, 0.08);
+}
+
+/* ── Responsive breakpoints ───────────────────────────────── */
+@media (max-width: 900px) {
+  .navbar__links,
+  .navbar__cta {
+    display: none;
+  }
+  .navbar__mobile-toggle {
+    display: flex;
+  }
+}
