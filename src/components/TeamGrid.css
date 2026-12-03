@@ -1,0 +1,32 @@
+/* TeamGrid Component Styles */
+.tg__grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.tg__grid--lg {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tg__grid--md {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1399px) {
+  .tg__grid--lg, .tg__grid--md {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .tg__grid--lg, .tg__grid--md {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .tg__grid--lg, .tg__grid--md {
+    grid-template-columns: 1fr;
+  }
+}

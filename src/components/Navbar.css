@@ -37,16 +37,17 @@
 }
 
 .navbar__logo {
-  width: 62px;
-  height: 62px;
+  width: 52px;
+  height: 52px;
   object-fit: contain;
   background: transparent;
-  transition: transform 0.3s var(--transition-spring), filter 0.3s ease;
-  filter: drop-shadow(0 0 8px rgba(21, 101, 216, 0.3));
+  transition: transform 0.3s var(--transition-spring);
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  transform: translateZ(0);
 }
 .navbar__logo:hover {
-  transform: scale(1.08) rotate(4deg);
-  filter: drop-shadow(0 0 14px rgba(0, 180, 216, 0.5));
+  transform: scale(1.08) rotate(4deg) translateZ(0);
 }
 
 .navbar__brand-text {

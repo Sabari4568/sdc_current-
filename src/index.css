@@ -1,3 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #05051a;
+  --color-navy-900: #080828;
+  --color-navy-800: #0d1140;
+  --color-navy-700: #121755;
+  --color-navy-600: #1a1e6e;
+  --color-navy-500: #1e2480;
+  --color-blue-600: #0f4da8;
+  --color-blue-500: #1565d8;
+  --color-blue-400: #2979ff;
+  --color-blue-300: #5ea3ff;
+  --color-cyan-500: #00b4d8;
+  --color-cyan-400: #00d4f5;
+  --color-cyan-300: #48e8ff;
+  
+  --color-gray-100: #f0f2f8;
+  --color-gray-200: #d8dce8;
+  --color-gray-300: #b0b8cc;
+  --color-gray-400: #8890a8;
+  --color-gray-500: #606880;
+  --color-gray-600: #404858;
+  --color-gray-700: #2a3040;
+  --color-gray-800: #181e2c;
+  --color-gray-900: #0e1118;
+
+  --font-heading: 'Montserrat', 'Inter', sans-serif;
+  --font-body: 'Poppins', 'Outfit', sans-serif;
+  --font-sans: 'Poppins', 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+  --shadow-blue: 0 4px 30px rgba(21, 101, 216, 0.4);
+  --shadow-cyan: 0 4px 30px rgba(0, 180, 216, 0.3);
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
 /* ===== CSS DESIGN SYSTEM ===== */
 /* Color palette derived from SDC logo */
 :root {
@@ -49,7 +89,9 @@
   --shadow-cyan: 0 4px 30px rgba(0, 180, 216, 0.3);
 
   /* Typography */
-  --font-sans: 'Outfit', 'Inter', sans-serif;
+  --font-heading: 'Montserrat', 'Inter', sans-serif;
+  --font-body: 'Poppins', 'Outfit', sans-serif;
+  --font-sans: 'Poppins', 'Outfit', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Transitions */
@@ -59,11 +101,13 @@
   --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Spacing */
-  --section-pad: clamp(3.5rem, 7vw, 6rem);
+  --section-pad: clamp(2.2rem, 4.5vw, 3.5rem);
 }
 
 /* ===== RESET & BASE ===== */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -72,16 +116,30 @@
 html {
   scroll-behavior: smooth;
   font-size: 17px;
+  scroll-padding-top: 85px;
+}
+
+section {
+  scroll-margin-top: 85px;
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   background-color: var(--navy-950);
   color: var(--white);
   overflow-x: hidden;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
 }
 
 
@@ -92,26 +150,27 @@ body::before {
   inset: 0;
   z-index: 9998;
   pointer-events: none;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 3px,
-    rgba(0, 0, 0, 0.015) 3px,
-    rgba(0, 0, 0, 0.015) 4px
-  );
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 0, 0, 0.015) 3px,
+      rgba(0, 0, 0, 0.015) 4px);
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--navy-900);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--blue-500);
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--cyan-500);
 }
@@ -151,6 +210,7 @@ body::before {
 }
 
 .section-title {
+  font-family: var(--font-heading);
   font-size: clamp(1.9rem, 4.5vw, 3rem);
   font-weight: 800;
   text-align: center;
@@ -190,7 +250,7 @@ body::before {
   gap: 0.5rem;
   background: var(--gradient-accent);
   color: white;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 600;
   padding: 0.75rem 1.75rem;
@@ -203,17 +263,20 @@ body::before {
   position: relative;
   overflow: hidden;
 }
+
 .btn-primary::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
   transform: translateX(-100%);
   transition: transform 0.5s ease;
 }
+
 .btn-primary:hover::before {
   transform: translateX(100%);
 }
+
 .btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 40px rgba(21, 101, 216, 0.6);
@@ -225,7 +288,7 @@ body::before {
   gap: 0.5rem;
   background: transparent;
   color: var(--blue-300);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 600;
   padding: 0.75rem 1.75rem;
@@ -235,6 +298,7 @@ body::before {
   text-decoration: none;
   transition: all var(--transition-normal);
 }
+
 .btn-outline:hover {
   background: rgba(94, 163, 255, 0.1);
   border-color: var(--blue-300);
@@ -259,56 +323,128 @@ body::before {
   box-shadow: 0 0 10px var(--cyan-400), 0 0 20px var(--cyan-400);
   animation: pulse-dot 2s ease-in-out infinite;
 }
+
 @keyframes pulse-dot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.5); opacity: 0.6; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 0.6;
+  }
 }
 
 /* ===== FLOATING ANIMATION ===== */
 @keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33% { transform: translateY(-12px) rotate(2deg); }
-  66% { transform: translateY(6px) rotate(-1deg); }
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  33% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+
+  66% {
+    transform: translateY(6px) rotate(-1deg);
+  }
 }
 
 @keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-18px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-18px);
+  }
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 @keyframes rotate360 {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @keyframes slideLeft {
-  from { opacity: 0; transform: translateX(-40px); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes slideRight {
-  from { opacity: 0; transform: translateX(40px); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(21, 101, 216, 0.4); }
-  50% { box-shadow: 0 0 40px rgba(0, 180, 216, 0.6), 0 0 60px rgba(21, 101, 216, 0.3); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(21, 101, 216, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(0, 180, 216, 0.6), 0 0 60px rgba(21, 101, 216, 0.3);
+  }
 }
 
 /* ===== DIVIDER ===== */
@@ -328,8 +464,13 @@ body::before {
 
 /* ===== SPIN KEYFRAME (used in forms and loader) ===== */
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .spin {

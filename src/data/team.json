@@ -1,0 +1,1046 @@
+{
+  "facultyCoordinators": [
+    {
+      "id": "1",
+      "name": "Dr. Vignesh V",
+      "position": "SDC Head",
+      "department": "CS (CY)",
+      "year": "Faculty",
+      "image": "",
+      "description": "Heading the Software Development Club at KCE, guiding students toward technical excellence and innovation.",
+      "email": "vignesh.v@kce.ac.in",
+      "phone": "",
+      "linkedin": "#",
+      "github": "",
+      "portfolio": "",
+      "resume": "",
+      "skills": [
+        "Software Architecture",
+        "Research",
+        "Project Mentorship"
+      ],
+      "specializations": [
+        "Computer Science",
+        "Cybersecurity",
+        "Software Engineering"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Club Head oversight",
+        "Strategic direction"
+      ],
+      "cgpa": "",
+      "initials": "VV",
+      "color": "#1565d8"
+    },
+    {
+      "id": "2",
+      "name": "Dr. Muthantha A S",
+      "position": "SDC Advisor",
+      "department": "CS (CY)",
+      "year": "Faculty",
+      "image": "",
+      "description": "Providing academic and strategic guidance as SDC Advisor, fostering a culture of software innovation at KCE.",
+      "email": "muthantha@kce.ac.in",
+      "phone": "",
+      "linkedin": "#",
+      "github": "",
+      "portfolio": "",
+      "resume": "",
+      "skills": [
+        "Academic Research",
+        "Software Development",
+        "Team Mentorship"
+      ],
+      "specializations": [
+        "Computer Science",
+        "Cybersecurity"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Academic advisory",
+        "Faculty liaison"
+      ],
+      "cgpa": "",
+      "initials": "MM",
+      "color": "#00b4d8"
+    },
+    {
+      "id": "3",
+      "name": "Ms. Banupriya M",
+      "position": "Faculty Co-ordinator",
+      "department": "CS",
+      "year": "Faculty",
+      "image": "",
+      "description": "Actively coordinating SDC activities, events, and student development programs as Faculty Co-ordinator.",
+      "email": "banupriya@kce.ac.in",
+      "phone": "",
+      "linkedin": "#",
+      "github": "",
+      "portfolio": "",
+      "resume": "",
+      "skills": [
+        "Event Coordination",
+        "Student Mentorship"
+      ],
+      "specializations": [
+        "Computer Science",
+        "Software Development"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Event coordination",
+        "Student activity oversight"
+      ],
+      "cgpa": "",
+      "initials": "BM",
+      "color": "#5ea3ff"
+    }
+  ],
+  "studentLeadership": [
+    {
+      "id": "4",
+      "name": "Mr. Jeeva S",
+      "position": "President",
+      "department": "CS",
+      "year": "IV Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/professional%20photo2026%20-%20JEEVA%20S.jpeg?updatedAt=1783848103045",
+      "description": "Leading SDC 2026-27 with a vision to empower student developers through collaboration, projects, and innovation.",
+      "email": "717823p319@kce.ac.in",
+      "phone": "9952607287",
+      "linkedin": "https://www.linkedin.com/in/jeeva17825",
+      "github": "https://github.com/jeeva17082005",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1ckr9fVg_fFMLZZTeNcPJQChW1Yk84JkW",
+      "skills": [
+        "Leadership",
+        "Project Management",
+        "Full Stack Development"
+      ],
+      "specializations": [
+        "Web Development",
+        "Open Source",
+        "Team Management"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Overall club leadership",
+        "Strategic planning",
+        "External relations"
+      ],
+      "cgpa": "",
+      "initials": "JS",
+      "color": "#2979ff"
+    },
+    {
+      "id": "5",
+      "name": "Ms. Dharshini N",
+      "position": "Vice President",
+      "department": "CS",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Dharshini%20N%20-%20DHARSHINI%20N%20717824P111.jpg?updatedAt=1783848501915",
+      "description": "Driving club operations, member engagement, and cross-team coordination as Vice President of SDC.",
+      "email": "717824p111@kce.ac.in",
+      "phone": "8870386848",
+      "linkedin": "https://www.linkedin.com/in/dharshini-narayanan-653440323?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "github": "https://github.com/Dharshini-narayanan",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1WmyYKk6myE9XsTClO9h4pxmLqyMRmTD3",
+      "skills": [
+        "Operations Management",
+        "Communication",
+        "Team Coordination"
+      ],
+      "specializations": [
+        "Web Development",
+        "UI/UX Design"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Member engagement",
+        "Cross-team coordination",
+        "Operations oversight"
+      ],
+      "cgpa": "",
+      "initials": "DN",
+      "color": "#00d4f5"
+    },
+    {
+      "id": "6",
+      "name": "Mr. Pratheep S",
+      "position": "Head",
+      "department": "CS",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/pratheep.png?updatedAt=1782363952019",
+      "description": "Overseeing all SDC operations and coordinating sub-teams to deliver impactful projects and workshops.",
+      "email": "717824p341@kce.ac.in",
+      "phone": "8778529797",
+      "linkedin": "https://www.linkedin.com/in/pratheepsivaraman/",
+      "github": "https://github.com/pratheepsivaraman",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1VVqM33dG-wyZsD5oW9stfFzRPv1G3etG",
+      "skills": [
+        "Operations",
+        "Coordination",
+        "Software Development"
+      ],
+      "specializations": [
+        "Web Development",
+        "DevOps"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Sub-team coordination",
+        "Operations management",
+        "Workshop planning"
+      ],
+      "cgpa": "",
+      "initials": "PS",
+      "color": "#5ea3ff"
+    },
+    {
+      "id": "7",
+      "name": "Ms. Archana R",
+      "position": "Associate Head",
+      "department": "AD",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Archana%20R%20-%20ARCHANA%20R%20717825I204.jpg?updatedAt=1783857548775",
+      "description": "Supporting club leadership and ensuring seamless coordination between all SDC departments and activities.",
+      "email": "717825i204@kce.ac.in",
+      "phone": "9087375717",
+      "linkedin": "https://www.linkedin.com/in/archana-r-54b51a39a?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "github": "https://github.com/archanaramkumar2308",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=13Tbs-Q9fHA46W4YzhK3tcpTd8WPpST1b",
+      "skills": [
+        "Coordination",
+        "Event Management",
+        "Communication"
+      ],
+      "specializations": [
+        "UI/UX Design",
+        "Web Development"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Departmental coordination",
+        "Activity planning"
+      ],
+      "cgpa": "",
+      "initials": "AR",
+      "color": "#00b4d8"
+    }
+  ],
+  "presidentsTeam": [
+    {
+      "id": "8",
+      "name": "Ms. Sujitha M",
+      "position": "President Team",
+      "department": "CS",
+      "year": "IV Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Sujitha%20M%20(1).jpg%20(1).jpeg?updatedAt=1786179896708",
+      "description": "A dedicated member of the President's Team, contributing to the overall leadership and direction of SDC.",
+      "email": "",
+      "phone": "",
+      "linkedin": "",
+      "github": "",
+      "portfolio": "",
+      "resume": "",
+      "skills": [],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Executive support",
+        "Club leadership"
+      ],
+      "cgpa": "",
+      "initials": "SM",
+      "color": "#2979ff"
+    },
+    {
+      "id": "9",
+      "name": "Ms. Harini S",
+      "position": "President Team",
+      "department": "CS",
+      "year": "IV Year",
+      "image": "",
+      "description": "A dedicated member of the President's Team, contributing to the overall leadership and direction of SDC.",
+      "email": "",
+      "phone": "",
+      "linkedin": "",
+      "github": "",
+      "portfolio": "",
+      "resume": "",
+      "skills": [],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Executive support",
+        "Club leadership"
+      ],
+      "cgpa": "",
+      "initials": "HS",
+      "color": "#00b4d8"
+    },
+    {
+      "id": "10",
+      "name": "Ms. Vishani J",
+      "position": "President Team",
+      "department": "CS",
+      "year": "IV Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Vishani%20J.jpg.jpeg?updatedAt=1786182568542",
+      "description": "A dedicated member of the President's Team, contributing to the overall leadership and direction of SDC.",
+      "email": "",
+      "phone": "",
+      "linkedin": "",
+      "github": "",
+      "portfolio": "",
+      "resume": "",
+      "skills": [],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Executive support",
+        "Club leadership"
+      ],
+      "cgpa": "",
+      "initials": "VJ",
+      "color": "#5ea3ff"
+    },
+    {
+      "id": "11",
+      "name": "Mr. Praveen C",
+      "position": "President Team",
+      "department": "CS",
+      "year": "IV Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Praveen%20C%20-%20Praveen%20M.jpg?updatedAt=1783857859842",
+      "description": "A dedicated member of the President's Team, contributing to the overall leadership and direction of SDC.",
+      "email": "717823p242@kce.ac.in",
+      "phone": "9344272090",
+      "linkedin": "https://www.linkedin.com/in/praveen-c-388b69307",
+      "github": "https://github.com/Praveenc2212",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1-mB-m9CTcz-mRLDNN0foMqEuSDINIbYU",
+      "skills": [],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Executive support",
+        "Club leadership"
+      ],
+      "cgpa": "",
+      "initials": "PC",
+      "color": "#00d4f5"
+    },
+    {
+      "id": "12",
+      "name": "Mr. Praveenkumar R",
+      "position": "President Team",
+      "department": "CS",
+      "year": "IV Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Praveenkumar_R%20-%20PRAVEENKUMAR%20R%20717823P341.jpeg?updatedAt=1783858391828",
+      "description": "A dedicated member of the President's Team, contributing to the overall leadership and direction of SDC.",
+      "email": "717823p341@kce.ac.in",
+      "phone": "7548897689",
+      "linkedin": "https://www.linkedin.com/in/praveenkumar-rajendran-76a690343",
+      "github": "https://github.com/Praveenraja88",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1s7X47ZKYsIjMG-PbbgBZwtYjHzyKM8LR",
+      "skills": [],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Executive support",
+        "Club leadership"
+      ],
+      "cgpa": "",
+      "initials": "PR",
+      "color": "#2979ff"
+    },
+    {
+      "id": "13",
+      "name": "Ms. Sivapriya",
+      "position": "President Team",
+      "department": "CS",
+      "year": "IV Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/WA_1782728950415%20-%20SIVAPRIYA%20S%20717823P154.jpeg?updatedAt=1783858947868",
+      "description": "A dedicated member of the President's Team, contributing to the overall leadership and direction of SDC.",
+      "email": "717823p154@kce.ac.in",
+      "phone": "6383299468",
+      "linkedin": "https://www.linkedin.com/in/sivapriya-sivaraj",
+      "github": "https://github.com/sivapriya52466",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=14aqWg4ez9DyKuEqTXNjVkGCpaVlBGNt2",
+      "skills": [],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Executive support",
+        "Club leadership"
+      ],
+      "cgpa": "",
+      "initials": "SI",
+      "color": "#00b4d8"
+    },
+    {
+      "id": "14",
+      "name": "Mr. Sham M",
+      "position": "President Team",
+      "department": "IT",
+      "year": "IV Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/SHAM%20M%20(1).png?updatedAt=1786180568749",
+      "description": "A dedicated member of the President's Team, contributing to the overall leadership and direction of SDC.",
+      "email": "",
+      "phone": "",
+      "linkedin": "",
+      "github": "",
+      "portfolio": "",
+      "resume": "",
+      "skills": [],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Executive support",
+        "Club leadership"
+      ],
+      "cgpa": "",
+      "initials": "SM",
+      "color": "#5ea3ff"
+    }
+  ],
+  "coreTeam": [
+    {
+      "id": "15",
+      "name": "Ms. Asma Saedhiya S",
+      "position": "Secretary",
+      "department": "CS",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Asma%20Saedhiya%20S%20-%20ASMA%20SAEDHIYA%20S%202717824P209.png?updatedAt=1782370223859",
+      "description": "Managing SDC's administrative operations, documentation, and club correspondence as Secretary.",
+      "email": "717824p209@kce.ac.in",
+      "phone": "8838510797",
+      "linkedin": "https://www.linkedin.com/in/asmasaedhiya",
+      "github": "https://github.com/asma9028",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1svuQrVMQaVmvGL8kNgCRYDzecIUkoIHa",
+      "skills": [
+        "Administration",
+        "Documentation",
+        "Communication"
+      ],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Club documentation",
+        "Administrative operations",
+        "Correspondence"
+      ],
+      "cgpa": "",
+      "initials": "AS",
+      "color": "#2979ff"
+    },
+    {
+      "id": "16",
+      "name": "Mr. Vishal H",
+      "position": "Joint Secretary",
+      "department": "EC",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/IMG-20260622-WA0063%20-%20VISHAL%20H%20717825L362.jpg?updatedAt=1783860956911",
+      "description": "Supporting administrative operations and assisting the Secretary in managing club correspondence and records.",
+      "email": "717825l362@kce.ac.in",
+      "phone": "9025535078",
+      "linkedin": "https://www.linkedin.com/in/vishal-h0107?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "github": "https://github.com/vishal01072007",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1iJRJYHFzCoIXjy21Ye8ssGpM4J4ho6DT",
+      "skills": [
+        "Administration",
+        "Communication"
+      ],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Joint administrative duties",
+        "Record keeping"
+      ],
+      "cgpa": "",
+      "initials": "VH",
+      "color": "#00b4d8"
+    },
+    {
+      "id": "17",
+      "name": "Ms. Gayathri S",
+      "position": "Treasurer",
+      "department": "CS",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/IMG_20260628_214858%20-%20GAYATHRI%20S%20717824P216.png?updatedAt=1783861371379",
+      "description": "Managing SDC's financial accounts, budgeting, and expenditure tracking as club Treasurer.",
+      "email": "717824p216@kce.ac.in",
+      "phone": "9047451075",
+      "linkedin": "https://www.linkedin.com/in/gayathri-s-56b237331?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "github": "https://github.com/gayathri26037",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1VgxwuYwbMPsHKVi559bB2uscXlMQBpap",
+      "skills": [
+        "Financial Management",
+        "Budgeting",
+        "Accounting"
+      ],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Budget management",
+        "Expense tracking",
+        "Financial reporting"
+      ],
+      "cgpa": "",
+      "initials": "GS",
+      "color": "#5ea3ff"
+    },
+    {
+      "id": "18",
+      "name": "Mr. Jeevankumar",
+      "position": "Joint Treasurer",
+      "department": "IT",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Jeevankumar%20-%20JEEVANKUMAR%20V%20717825F320.jpg?updatedAt=1783861772749",
+      "description": "Supporting financial operations and assisting the Treasurer in managing club accounts and funds.",
+      "email": "717825f320@kce.ac.in",
+      "phone": "9047685015",
+      "linkedin": "https://www.linkedin.com/in/jeevan-kumar-22b928381?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+      "github": "https://github.com/jeevankumar-bit",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1V1llDcTmFJuLbB-16Ap0FHodAVcUKO2E",
+      "skills": [
+        "Finance",
+        "Administration"
+      ],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Joint financial duties",
+        "Fund tracking"
+      ],
+      "cgpa": "",
+      "initials": "JK",
+      "color": "#00d4f5"
+    },
+    {
+      "id": "19",
+      "name": "Ms. Karthika P",
+      "position": "Public Relation Officer",
+      "department": "CS",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Karthika%20P%20-%20KARTHIKA%20P.jpeg?updatedAt=1782369383671",
+      "description": "Managing SDC's public relations, social media presence, and external communications.",
+      "email": "717824p325@kce.ac.in",
+      "phone": "7708987296",
+      "linkedin": "https://www.linkedin.com/in/karthika-p-21a4b6331?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "github": "https://github.com/karthika1023",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1ZooMGzXFi7-jxNweoqylDXYm_Hk9xPc3",
+      "skills": [
+        "Public Relations",
+        "Social Media",
+        "Communication",
+        "Content Creation"
+      ],
+      "specializations": [
+        "UI/UX Design"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Social media management",
+        "External communications",
+        "PR campaigns"
+      ],
+      "cgpa": "",
+      "initials": "KP",
+      "color": "#2979ff"
+    },
+    {
+      "id": "20",
+      "name": "Mr. Sidharth G",
+      "position": "Membership Chair Head",
+      "department": "CS",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/WhatsApp%20Image%202026-06-24%20at%204.34.56%20PM.jpeg?updatedAt=1782368905081",
+      "description": "Overseeing member recruitment, onboarding, and engagement initiatives as Membership Chair Head.",
+      "email": "717824p254@kce.ac.in",
+      "phone": "8667366331",
+      "linkedin": "https://www.linkedin.com/in/siddharth-g-b1a2b9327",
+      "github": "https://github.com/Siddharth-3101",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1doNWud4dBzyKkLbVpfisfWUQSYJeHwL3",
+      "skills": [
+        "Recruitment",
+        "Member Engagement",
+        "Community Management"
+      ],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Member recruitment",
+        "Onboarding",
+        "Retention programs"
+      ],
+      "cgpa": "",
+      "initials": "SG",
+      "color": "#00b4d8"
+    },
+    {
+      "id": "21",
+      "name": "Ms. Abinaya P",
+      "position": "Asso. Membership Chair Head",
+      "department": "CS (CY)",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Abinaya%20P%20-%20ABINAYA%20P%20717825Y102.jpeg?updatedAt=1782369590474",
+      "description": "Assisting in member recruitment and engagement initiatives as Associate Membership Chair Head.",
+      "email": "717825y102@kce.ac.in",
+      "phone": "9342715523",
+      "linkedin": "https://www.linkedin.com/in/abinaya-prabu-00a358402",
+      "github": "https://github.com/abinayaprabu28",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=165jSc8Y1K7Nu2avEabzO5hwhzsWzgbuq",
+      "skills": [
+        "Recruitment",
+        "Communication"
+      ],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Membership support",
+        "Engagement programs"
+      ],
+      "cgpa": "",
+      "initials": "AP",
+      "color": "#5ea3ff"
+    },
+    {
+      "id": "22",
+      "name": "Mr. Senthil P",
+      "position": "Communication Chair Head",
+      "department": "CS",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/1782737934155%20-%20SENTHIL%20P%20717824P252.png?updatedAt=1784657968638",
+      "description": "Leading SDC's internal and external communication strategies as Communication Chair Head.",
+      "email": "717824p252@kce.ac.in",
+      "phone": "7538880905",
+      "linkedin": "https://www.linkedin.com/in/senthilp13?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "github": "https://github.com/senthil0905",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1CcyaiJ0m98t4erh_oXdhy6v17Jh4a5l3",
+      "skills": [
+        "Communication",
+        "Content Writing",
+        "Team Coordination"
+      ],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Internal communications",
+        "Announcements",
+        "Newsletter"
+      ],
+      "cgpa": "",
+      "initials": "SP",
+      "color": "#00d4f5"
+    },
+    {
+      "id": "23",
+      "name": "Ms. Nivethika S",
+      "position": "Asso. Communication Chair Head",
+      "department": "AD",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/file_00000000cdb471f88c15f339a0ca4508%20-%20NIVETHIKA%20S%20717825i142.png?updatedAt=1782370767632",
+      "description": "Supporting communication initiatives and assisting in SDC's internal and external outreach.",
+      "email": "717825i142@kce.ac.in",
+      "phone": "6382682413",
+      "linkedin": "https://www.linkedin.com/in/nivethika-s-18838a387?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "github": "https://github.com/nivethika29122005-lang",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1GWAT9RpiO4oQ1i_9RpUB6DrHUDj15O_8",
+      "skills": [
+        "Communication",
+        "Content Creation"
+      ],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Communication support",
+        "Content distribution"
+      ],
+      "cgpa": "",
+      "initials": "NS",
+      "color": "#2979ff"
+    },
+    {
+      "id": "24",
+      "name": "Ms. Sanjithasri A P",
+      "position": "Program Chair Head",
+      "department": "CS",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Sanjithasri%20A%20P%20-%20SANJITHASRI%20A%20P%20717824P149.jpg?updatedAt=1782370504049",
+      "description": "Planning, organizing, and executing SDC's workshops, events, and technical programs as Program Chair Head.",
+      "email": "717824p149@kce.ac.in",
+      "phone": "9042686168",
+      "linkedin": "https://www.linkedin.com/in/sanjithasri-a-p-003511331",
+      "github": "https://github.com/SanjithaSri27",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1BSkZhVUMyrD102IWb46s-urf9YGEjxcu",
+      "skills": [
+        "Event Management",
+        "Planning",
+        "Team Coordination"
+      ],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Event planning",
+        "Workshop organization",
+        "Program execution"
+      ],
+      "cgpa": "",
+      "initials": "SA",
+      "color": "#00b4d8"
+    },
+    {
+      "id": "25",
+      "name": "Ms. Mridula S",
+      "position": "Asso. Program Chair Head",
+      "department": "AD",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/IMG-20260527-WA0044%20-%20MRIDULA%20S%20717825i137.jpg?updatedAt=1782369069924",
+      "description": "Assisting in the planning and execution of SDC programs, workshops, and club events.",
+      "email": "717825i137@kce.ac.in",
+      "phone": "9345955803",
+      "linkedin": "https://www.linkedin.com/in/mridula-s-200933410?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "github": "https://github.com/717825i137-cmyk",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1XwoWUGYWe_Y_C3Kof7yuzrVY4f8bzksX",
+      "skills": [
+        "Event Management",
+        "Coordination"
+      ],
+      "specializations": [],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Program support",
+        "Event logistics"
+      ],
+      "cgpa": "",
+      "initials": "MS",
+      "color": "#5ea3ff"
+    }
+  ],
+  "developmentTeam": [
+    {
+      "id": "26",
+      "name": "Mr. Praveen M",
+      "position": "Technical Director",
+      "department": "CS",
+      "year": "IV Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Praveen%20M%202%20-%20Praveen%20M.jpg?updatedAt=1782363507862",
+      "description": "Directing SDC's technical vision, overseeing all development domains, and mentoring the dev team as Technical Director.",
+      "email": "717823p243@kce.ac.in",
+      "phone": "9489790927",
+      "linkedin": "https://www.linkedin.com/in/praveenm1708/",
+      "github": "https://github.com/MPrav143",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=13r_8ft5zVfeRRJLsPxevKm2TmUllXhj-",
+      "skills": [
+        "Full Stack Development",
+        "System Architecture",
+        "Technical Leadership"
+      ],
+      "specializations": [
+        "Web Development",
+        "DevOps",
+        "Open Source"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Technical direction",
+        "Architecture decisions",
+        "Dev team mentorship"
+      ],
+      "cgpa": "",
+      "initials": "PM",
+      "color": "#2979ff"
+    },
+    {
+      "id": "27",
+      "name": "Mr. Sidharth R K",
+      "position": "Technical Lead",
+      "department": "CS",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/IMG-20250624-WA0001%20-%20SIDHARTH%20RK%20717824P355.jpg",
+      "description": "Leading technical development efforts, code reviews, and guiding the development team as Technical Lead.",
+      "email": "717824p355@kce.ac.in",
+      "phone": "9342755756",
+      "linkedin": "https://www.linkedin.com/in/sidharth56",
+      "github": "https://github.com/sidharth756",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1ZuMB-Cz7bdyH5yFlhcdRgtK-abjsNpOT",
+      "skills": [
+        "Full Stack Development",
+        "Code Review",
+        "React",
+        "Node.js"
+      ],
+      "specializations": [
+        "Web Development",
+        "Open Source"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Code reviews",
+        "Technical guidance",
+        "Dev team coordination"
+      ],
+      "cgpa": "",
+      "initials": "SR",
+      "color": "#00b4d8"
+    },
+    {
+      "id": "28",
+      "name": "Ms. Nithya Bhuvaneswari M",
+      "position": "Asso. Technical Lead",
+      "department": "CS",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/nithyabhuvaneswari%20-%20NITHYA%20BHUVANESWARI%20M.jpg?updatedAt=1782363288632",
+      "description": "Supporting technical leadership and assisting in development coordination as Associate Technical Lead.",
+      "email": "717825p332@kce.ac.in",
+      "phone": "6382822698",
+      "linkedin": "https://www.linkedin.com/in/nithya-bhuvaneswari-277a193a5",
+      "github": "https://github.com/nithya-builds",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=18J0bc418g8Aw5oz-Qb_Ivg1lsG4C1Jcv",
+      "skills": [
+        "Web Development",
+        "React",
+        "UI/UX"
+      ],
+      "specializations": [
+        "Web Development",
+        "UI/UX Design"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Technical support",
+        "Development assistance"
+      ],
+      "cgpa": "",
+      "initials": "NB",
+      "color": "#5ea3ff"
+    },
+    {
+      "id": "29",
+      "name": "Mr. Sabarish R",
+      "position": "Full Stack Domain Lead",
+      "department": "CS",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/sabarish%20(1).jpeg?updatedAt=1782110085251",
+      "description": "Leading full-stack development initiatives and building end-to-end web applications for SDC projects.",
+      "email": "[r.sabari4568@gmail.com]",
+      "phone": "8838514615",
+      "linkedin": "https://www.linkedin.com/in/sabarish-r-737a1432a",
+      "github": "https://github.com/Sabari4568",
+      "portfolio": "",
+      "resume": "https://drive.google.com/drive/folders/1AridbKmZjqtMDnceydrl6Plq5LHa8a3eHOryLeZfhNjDrRxlUgFGkkejUAChPSKTwCAwNk3E",
+      "skills": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Express"
+      ],
+      "specializations": [
+        "Web Development",
+        "Full Stack",
+        "Databases"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Full stack development",
+        "API design",
+        "Database management"
+      ],
+      "cgpa": "",
+      "initials": "SR",
+      "color": "#00d4f5"
+    },
+    {
+      "id": "30",
+      "name": "Ms. Abirami K",
+      "position": "Cloud Domain Lead",
+      "department": "CS",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Abirami%20K%20-%20ABIRAMI%20K.jpg?updatedAt=1782363776975",
+      "description": "Leading cloud infrastructure, deployments, and DevOps practices for SDC projects as Cloud Domain Lead.",
+      "email": "717824p302@kce.ac.in",
+      "phone": "9361282267",
+      "linkedin": "https://www.linkedin.com/in/abirami-k-653309362",
+      "github": "https://github.com/abirami-302",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1ztqWUvmXbr_kbVRNDylHiPap9nAQfRh3",
+      "skills": [
+        "AWS",
+        "Docker",
+        "CI/CD",
+        "Linux"
+      ],
+      "specializations": [
+        "Cloud Computing",
+        "DevOps",
+        "Infrastructure"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Cloud deployments",
+        "Infrastructure management",
+        "DevOps"
+      ],
+      "cgpa": "",
+      "initials": "AK",
+      "color": "#2979ff"
+    },
+    {
+      "id": "31",
+      "name": "Ms. Dhanya R",
+      "position": "AI/ML Domain Lead",
+      "department": "CS",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/DHANYA%20R%20717824P310.png?updatedAt=1782370972693",
+      "description": "Leading artificial intelligence and machine learning initiatives, research, and implementations for SDC.",
+      "email": "717824p310@kce.ac.in",
+      "phone": "6369966041",
+      "linkedin": "https://www.linkedin.com/in/dhanya--ravikumar",
+      "github": "https://github.com/dhanyaravikumar",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1ozIXoq0kFDnmqw9TtfxI397d-UrfhkBk",
+      "skills": [
+        "Python",
+        "TensorFlow",
+        "Machine Learning",
+        "Data Science"
+      ],
+      "specializations": [
+        "AI",
+        "ML",
+        "Data Science",
+        "Deep Learning"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "AI/ML research",
+        "Model development",
+        "Data analysis"
+      ],
+      "cgpa": "",
+      "initials": "DR",
+      "color": "#00b4d8"
+    },
+    {
+      "id": "32",
+      "name": "Mr. Naveen M",
+      "position": "IoT Domain Lead",
+      "department": "EC",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/WhatsApp%20Image%202026-06-28%20at%207.50.18%20PM%20-%20NAVEEN%20M%20717824L134.jpeg?updatedAt=1786171140345",
+      "description": "Leading Internet of Things projects, embedded systems, and hardware-software integration for SDC.",
+      "email": "717824l134@kce.ac.in",
+      "phone": "8300984480",
+      "linkedin": "https://www.linkedin.com/in/naveenmurugan19042007/",
+      "github": "https://github.com/naveen-murugan-1",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1etSsH9-sWlg3vp2y5mdcYM1sPZlKM4r0",
+      "skills": [
+        "Arduino",
+        "Raspberry Pi",
+        "Embedded C",
+        "Sensors"
+      ],
+      "specializations": [
+        "IoT",
+        "Embedded Systems",
+        "Hardware"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "IoT project development",
+        "Hardware prototyping"
+      ],
+      "cgpa": "",
+      "initials": "NM",
+      "color": "#5ea3ff"
+    },
+    {
+      "id": "33",
+      "name": "Ms. Shanmugapriya S",
+      "position": "CyberSecurity Domain Lead",
+      "department": "CS (CY)",
+      "year": "III Year",
+      "image": "https://ik.imagekit.io/fl3zg59mf/Shanmugapriya%20-%20SHANMUGAPRIYA%20S%20717824Y147%20(1).jpg?updatedAt=1786171505483",
+      "description": "Leading cybersecurity initiatives, ethical hacking, and security awareness programs for SDC.",
+      "email": "717824y147@kce.ac.in",
+      "phone": "9884913736",
+      "linkedin": "https://www.linkedin.com/in/shanmuga-priya-s-k-",
+      "github": "https://github.com/shanmu2710",
+      "portfolio": "",
+      "resume": "https://drive.google.com/open?id=1UhzPdIeFgzpw_xEkSHXGlWh0UeYyK18L",
+      "skills": [
+        "Ethical Hacking",
+        "Network Security",
+        "Penetration Testing",
+        "OSINT"
+      ],
+      "specializations": [
+        "Cybersecurity",
+        "Network Security",
+        "Ethical Hacking"
+      ],
+      "achievements": [],
+      "projects": [],
+      "responsibilities": [
+        "Security research",
+        "CTF participation",
+        "Security awareness"
+      ],
+      "cgpa": "",
+      "initials": "SS",
+      "color": "#00d4f5"
+    }
+  ]
+}

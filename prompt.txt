@@ -1,0 +1,526 @@
+Use this as the **final prompt for Anti Gravity**:
+
+---
+
+# SDC Website Final UI/UX & Data Architecture Enhancement (STRICT IMPLEMENTATION)
+
+## IMPORTANT: READ BEFORE MAKING ANY CHANGES
+
+Analyze the entire codebase first.
+
+### STRICT RULES
+
+* Modify ONLY the requirements mentioned below.
+* Do NOT refactor unrelated code.
+* Do NOT redesign unrelated sections.
+* Do NOT change existing routes.
+* Do NOT change URLs.
+* Do NOT change navigation structure.
+* Do NOT break Google Sheets integration.
+* Do NOT break ImageKit integration.
+* Do NOT break existing public pages.
+* Do NOT modify any working functionality that is unrelated to this request.
+* Preserve existing animations unless modification is explicitly required.
+* Keep the website stable and production-ready.
+
+### BEFORE IMPLEMENTATION
+
+Return:
+
+1. Files that will be modified.
+2. Why each file needs modification.
+3. Confirmation that no unrelated files will be changed.
+
+---
+
+# 1. REMOVE ADMIN PAGE COMPLETELY
+
+Remove:
+
+* Admin Dashboard
+* Admin Route
+* Admin Navigation Link
+* Admin Authentication Logic related only to Admin Page
+
+Do NOT affect:
+
+* Team Pages
+* Membership Form
+* Contact Form
+* Google Sheets Integration
+* Public Website Pages
+
+---
+
+# 2. CENTRALIZED DATA ARCHITECTURE
+
+## General Website Content
+
+Create/use:
+
+```text
+src/data/data.json
+```
+
+Store:
+
+* Club Information
+* Hero Content
+* About Content
+* Contact Information
+* Footer Content
+* Social Links
+* Email Addresses
+* Phone Numbers
+* Address
+* Website-wide reusable content
+
+No hardcoded content should exist inside components.
+
+---
+
+## Team Member Content
+
+Create/use:
+
+```text
+src/data/team.json
+```
+
+Structure:
+
+```json
+{
+  "facultyCoordinators": [],
+  "studentLeadership": [],
+  "presidentsTeam": [],
+  "coreTeam": [],
+  "developmentTeam": []
+}
+```
+
+Each member should support:
+
+```json
+{
+  "id": "",
+  "name": "",
+  "position": "",
+  "department": "",
+  "year": "",
+  "image": "",
+  "description": "",
+  "email": "",
+  "phone": "",
+  "linkedin": "",
+  "github": "",
+  "portfolio": "",
+  "resume": "",
+  "skills": [],
+  "responsibilities": [],
+  "cgpa": "",
+  "specializations": [],
+  "achievements": [],
+  "projects": []
+}
+```
+
+All team data must be dynamically rendered from `team.json`.
+
+---
+
+# 3. TEAM MEMBER PARENT CARD REDESIGN
+
+Apply ONLY to team member cards.
+
+Do NOT affect any other cards.
+
+## Required Layout
+
+```text
+┌───────────────────────┐
+│                       │
+│     Profile Image     │
+│                       │
+├───────────────────────┤
+│ Full Name             │
+├───────────────────────┤
+│ Position              │
+├───────────────────────┤
+│ III Year / CSE        │
+├───────────────────────┤
+│                       │
+│   View Profile Button │
+│                       │
+└───────────────────────┘
+```
+
+### Rules
+
+* Profile image fixed at top.
+* Name fixed in second row.
+* Position fixed in third row.
+* Year + Department fixed in fourth row.
+* View Profile button fixed at bottom.
+* Equal height cards.
+* Equal spacing between all sections.
+* If 5 cards appear in a row:
+
+  * Every card must have identical height.
+  * Every button must align perfectly.
+  * Every text row must align perfectly.
+* Use Flexbox/Grid for consistent alignment.
+
+---
+
+# 4. TEAM PROFILE MODAL (CHILD CARD)
+
+When:
+
+```text
+View Profile
+```
+
+is clicked,
+
+Open a modern profile modal.
+
+---
+
+## DESIGN REFERENCE
+
+Use the uploaded profile design as inspiration.
+
+Create a professional profile layout similar to:
+
+* Student Portfolio
+* Developer Portfolio
+* Technical Club Member Profile
+
+---
+
+## MODAL HEADER
+
+Display:
+
+* Large Profile Image
+* Full Name
+* Position
+
+---
+
+## ABOUT SECTION
+
+Display:
+
+* Description/Bio
+
+---
+
+## INFORMATION CARDS
+
+Create professional cards similar to the reference image.
+
+Display:
+
+### Academic Information
+
+* Department
+* Year of Study
+* CGPA (optional)
+
+### Accomplishments
+
+* Leadership Roles
+* Club Contributions
+* Certifications
+
+### Area of Specialization
+
+Display as list:
+
+* AI
+* ML
+* Web Development
+* Data Science
+* Cybersecurity
+* etc.
+
+### Achievements
+
+Display dynamically.
+
+### Projects
+
+Display dynamically.
+
+---
+
+## CONTACT FOOTER
+
+Display:
+
+* Email
+* Phone Number
+* LinkedIn
+* GitHub
+* Portfolio (Optional)
+
+---
+
+## RESUME BUTTON
+
+Display:
+
+```text
+View Resume
+```
+
+Requirements:
+
+* Resume is a Google Drive URL.
+* Open in new tab.
+* Do NOT auto-download.
+* Use:
+
+```html
+target="_blank"
+```
+
+---
+
+## MODAL FEATURES
+
+* Backdrop blur
+* Smooth animation
+* ESC close support
+* Click outside to close
+* Mobile responsive
+* Modern glassmorphism styling
+* Professional technical-club appearance
+
+---
+
+# 5. PROFESSIONAL TYPOGRAPHY UPGRADE
+
+Apply globally.
+
+Preferred Fonts:
+
+* Montserrat
+* Poppins
+* Inter
+
+Use:
+
+### Headings
+
+Montserrat SemiBold
+
+### Body Text
+
+Poppins Regular
+
+### Buttons
+
+Poppins Medium
+
+Requirements:
+
+* Consistent across all pages.
+* Professional appearance.
+* Modern UI hierarchy.
+
+---
+
+# 6. MEMBERSHIP FORM ENHANCEMENT
+
+Keep Google Sheets integration unchanged.
+
+After successful submission:
+
+* Show success popup.
+* Display success message.
+* Clear all fields.
+* Reset form to original state.
+* Allow immediate new submission.
+
+---
+
+# 7. CONTACT FORM ENHANCEMENT
+
+Keep Google Sheets integration unchanged.
+
+After successful submission:
+
+* Show success popup.
+* Display success message.
+* Clear all fields.
+* Reset form to original state.
+* Allow immediate new submission.
+
+---
+
+# 8. CONTACT SECTION LAYOUT IMPROVEMENT
+
+Make:
+
+```text
+Contact Information Card
+```
+
+and
+
+```text
+Contact Form Card
+```
+
+exactly the same height.
+
+Requirements:
+
+* Equal height
+* Equal padding
+* Equal spacing
+* Responsive layout
+
+---
+
+# 9. CONTACT INFORMATION MANAGEMENT
+
+Store contact information inside:
+
+```text
+src/data/data.json
+```
+
+Example:
+
+```json
+{
+  "contactInfo": {
+    "email": "example@example.com",
+    "phoneNumbers": [
+      "+91 9876543210",
+      "+91 9876543211",
+      "+91 9876543212",
+      "+91 9876543213"
+    ],
+    "linkedin": "",
+    "github": "",
+    "portfolio": "",
+    "address": ""
+  }
+}
+```
+
+Requirements:
+
+* Minimum 2 phone numbers.
+* Maximum 4 phone numbers.
+* Dynamically render all numbers.
+* No hardcoded phone numbers anywhere.
+
+---
+
+# 10. FOOTER ENHANCEMENT
+
+Footer must fetch data directly from:
+
+```text
+src/data/data.json
+```
+
+Display:
+
+* Email
+* Phone Numbers
+* LinkedIn
+* GitHub
+* Portfolio (Optional)
+
+Requirements:
+
+* Footer and Contact Section must use the exact same data source.
+* Show identical phone numbers.
+* No duplicated values.
+
+---
+
+# 11. DATA SOURCE RULES
+
+### General Content
+
+```text
+src/data/data.json
+```
+
+### Team Content
+
+```text
+src/data/team.json
+```
+
+Requirements:
+
+* No hardcoded content inside components.
+* All content fetched dynamically.
+* Single source of truth architecture.
+
+---
+
+# 12. CODE SAFETY REQUIREMENTS
+
+Before modifying any file:
+
+1. Identify affected files.
+2. Explain why they are being modified.
+3. Modify only required files.
+4. Preserve all existing functionality.
+
+Must NOT break:
+
+* Google Sheets Integration
+* Membership Form
+* Contact Form
+* Team Pages
+* ImageKit Integration
+* Existing Routes
+* Existing URLs
+* Existing Navigation
+
+---
+
+# FINAL EXPECTED RESULT
+
+✅ Admin page removed
+
+✅ General content managed from `src/data/data.json`
+
+✅ Team content managed from `src/data/team.json`
+
+✅ Perfectly aligned member cards
+
+✅ Image at top, button fixed at bottom
+
+✅ Professional profile modal based on the provided design
+
+✅ Dynamic achievements, projects, skills, specialization sections
+
+✅ Resume opens Google Drive link in new tab
+
+✅ Professional typography across the website
+
+✅ Membership form resets after submission
+
+✅ Contact form resets after submission
+
+✅ Contact information and footer use same data source
+
+✅ Support for 2–4 phone numbers
+
+✅ No hardcoded content
+
+✅ Fully responsive production-ready UI
+
+✅ No unrelated code modifications anywhere in the project.

@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { User, Mail, Phone, BookOpen, Code2, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
 import SectionBg from './SectionBg';
+import { submitMembershipForm } from '../services/googleSheetsService';
 import './Register.css';
 
 const interests = [
@@ -21,11 +22,23 @@ const interests = [
 export default function Register() {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
   const [form, setForm] = useState({
-    name: '', email: '', phone: '', year: '', branch: '', interests: [],
+    name: '', email: '', phone: '', year: '', branch: '', registerNumber: '', interests: [],
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [focused, setFocused] = useState({});
+  const [error, setError] = useState(null);
+
+  // Auto-reset form 4 seconds after successful submission
+  useEffect(() => {
+    if (!submitted) return;
+    const timer = setTimeout(() => {
+      setSubmitted(false);
+      setError(null);
+      setForm({ name: '', email: '', phone: '', year: '', branch: '', registerNumber: '', interests: [] });
+    }, 4000);
+    return () => clearTimeout(timer);
+  }, [submitted]);
 
   const handleChange = e => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -40,10 +53,48 @@ export default function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    console.log('handleSubmit() executed.');
+
+    // Verify form values are not empty
+    const isFormValid = form.name.trim() !== '' &&
+      form.email.trim() !== '' &&
+      form.phone.trim() !== '' &&
+      form.year.trim() !== '' &&
+      form.branch.trim() !== '' &&
+      form.registerNumber.trim() !== '';
+
+    console.log('Form values verification:', {
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+      year: form.year,
+      branch: form.branch,
+      registerNumber: form.registerNumber,
+      isValidAndNotEmpty: isFormValid
+    });
+
+    if (!isFormValid) {
+      console.error('Submission aborted: One or more required fields are empty.');
+      setError('Please fill in all required fields.');
+      return;
+    }
+
     setLoading(true);
-    await new Promise(r => setTimeout(r, 1800));
-    setLoading(false);
-    setSubmitted(true);
+    setError(null);
+
+    // Print all submitted values before submit
+    console.log('Submitting values to Google Sheets:', form);
+
+    try {
+      await submitMembershipForm(form);
+      console.log('Google Sheets submission completed successfully.');
+      setSubmitted(true);
+    } catch (err) {
+      console.error('Google Sheets submission failed:', err);
+      setError(err.message || 'Form submission failed. Please check your network connection and try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -79,7 +130,7 @@ export default function Register() {
           {/* Decorative side panel */}
           <div className="register-side">
             <div className="register-side__content">
-              <img src="/SDC.png" alt="SDC" className="register-side__logo" />
+              <img src="/SDC-small.png" alt="SDC" className="register-side__logo" />
               <h3 className="register-side__title">Join the Club</h3>
               <p className="register-side__desc">
                 Be part of a community that codes, collaborates, and creates impact.
@@ -115,11 +166,8 @@ export default function Register() {
                   <div className="register-success__icon">
                     <Sparkles size={64} color="#00d4f5" strokeWidth={1.2} />
                   </div>
-                  <h3>You're in!</h3>
-                  <p>Welcome to the SDC family, {form.name.split(' ')[0]}! We'll reach out to you at <strong>{form.email}</strong> with the next steps.</p>
-                  <button className="btn-primary" onClick={() => setSubmitted(false)}>
-                    Register Another
-                  </button>
+                  <h3>Registration Successful!</h3>
+                  <p>Welcome to the SDC Family, <strong>{form.name}</strong>!<br />We'll contact you through your registered email with the next steps.</p>
                 </motion.div>
               ) : (
                 <motion.form
@@ -194,36 +242,55 @@ export default function Register() {
                         onBlur={() => setFocused(f => ({ ...f, year: false }))}
                       >
                         <option value="">Select year</option>
-                        <option value="1">1st Year</option>
-                        <option value="2">2nd Year</option>
-                        <option value="3">3rd Year</option>
-                        <option value="4">4th Year</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th year">4th Year</option>
                       </select>
                     </div>
                   </div>
 
-                  <div className={`form-group ${focused.branch || form.branch ? 'form-group--active' : ''}`}>
-                    <label className="form-label">
-                      <BookOpen size={14} /> Department
-                    </label>
-                    <select
-                      name="branch"
-                      required
-                      className="form-input form-select"
-                      value={form.branch}
-                      onChange={handleChange}
-                      onFocus={() => setFocused(f => ({ ...f, branch: true }))}
-                      onBlur={() => setFocused(f => ({ ...f, branch: false }))}
-                    >
-                      <option value="">Select department</option>
-                      <option value="CSE">CSE – Computer Science &amp; Engineering</option>
-                      <option value="CY">CY – Cyber Security</option>
-                      <option value="AIDS">AIDS – AI &amp; Data Science</option>
-                      <option value="EEE">EEE – Electrical &amp; Electronics</option>
-                      <option value="ECE">ECE – Electronics &amp; Communication</option>
-                      <option value="MECH">MECH – Mechanical Engineering</option>
-                      <option value="VLSI">VLSI – VLSI Design</option>
-                    </select>
+                  <div className="form-row">
+                    <div className={`form-group ${focused.branch || form.branch ? 'form-group--active' : ''}`}>
+                      <label className="form-label">
+                        <BookOpen size={14} /> Department
+                      </label>
+                      <select
+                        name="branch"
+                        required
+                        className="form-input form-select"
+                        value={form.branch}
+                        onChange={handleChange}
+                        onFocus={() => setFocused(f => ({ ...f, branch: true }))}
+                        onBlur={() => setFocused(f => ({ ...f, branch: false }))}
+                      >
+                        <option value="">Select department</option>
+                        <option value="CSE - Computer Science & Engineering">CSE – Computer Science &amp; Engineering</option>
+                        <option value="CY - Cyber Security">CY – Cyber Security</option>
+                        <option value="AIDS - AI & Data Science">AIDS – AI &amp; Data Science</option>
+                        <option value="EEE - Electrical & Electronics">EEE – Electrical &amp; Electronics</option>
+                        <option value="ECE - Electronics & Communication">ECE – Electronics &amp; Communication</option>
+                        <option value="MECH - Mechanical Engineering">MECH – Mechanical Engineering</option>
+                        <option value="VLSI - VLSI Design">VLSI – VLSI Design</option>
+                      </select>
+                    </div>
+
+                    <div className={`form-group ${focused.registerNumber || form.registerNumber ? 'form-group--active' : ''}`}>
+                      <label className="form-label">
+                        <User size={14} /> Register Number
+                      </label>
+                      <input
+                        type="text"
+                        name="registerNumber"
+                        required
+                        className="form-input"
+                        value={form.registerNumber}
+                        onChange={handleChange}
+                        onFocus={() => setFocused(f => ({ ...f, registerNumber: true }))}
+                        onBlur={() => setFocused(f => ({ ...f, registerNumber: false }))}
+                        placeholder="e.g. 71762110101"
+                      />
+                    </div>
                   </div>
 
                   {/* Interests */}
@@ -245,13 +312,19 @@ export default function Register() {
                     </div>
                   </div>
 
+                  {error && (
+                    <div className="form-error" style={{ color: '#ff4d4d', fontSize: '0.9rem', marginBottom: '1rem', textAlign: 'center' }}>
+                      {error}
+                    </div>
+                  )}
+
                   <button type="submit" className="btn-primary register-submit" disabled={loading}>
                     {loading ? (
                       <>
                         <Loader2 size={16} className="spin" /> Submitting...
                       </>
                     ) : (
-                      <>Join SDC Now <Sparkles size={15} style={{display:'inline', marginLeft:2}}/></>
+                      <>Join SDC Now <Sparkles size={15} style={{ display: 'inline', marginLeft: 2 }} /></>
                     )}
                   </button>
                 </motion.form>

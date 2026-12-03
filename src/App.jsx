@@ -1,5 +1,6 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import WhySDC from './components/WhySDC';
@@ -10,162 +11,88 @@ import Team from './components/Team';
 import Register from './components/Register';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import AdminDashboard from './components/AdminDashboard';
 import './App.css';
 
-// ─── Premium Loader ───────────────────────────────────────────────────────────
+// ─── Seeded particles (stable across renders) ──────────────────────────────────
+const PARTICLES = Array.from({ length: 24 }, (_, i) => ({
+  id: i,
+  px: `${(i * 37 + 11) % 100}%`,
+  py: `${(i * 53 + 7) % 100}%`,
+  pd: `${((i * 1.3 + 2) % 4 + 2).toFixed(1)}s`,
+  ps: `${((i * 0.9 + 2) % 3 + 2).toFixed(1)}s`,
+  type: i % 3,   // 0 = dot, 1 = diamond, 2 = cross
+}));
+
+// ─── Clean Professional Loader ───────────────────────────────────────────────
 function Loader({ onDone }) {
-  const [phase, setPhase] = useState(0);
-  const [tagline, setTagline] = useState('');
-  const fullTagline = 'SOFTWARE DEVELOPMENT CLUB';
-  const intervalRef = useRef(null);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // Phase 0 → 1 after 300ms (ring appears)
-    const t1 = setTimeout(() => setPhase(1), 300);
-    // Phase 1 → 2 after 900ms (start typewriter)
-    const t2 = setTimeout(() => setPhase(2), 900);
-    // Phase 2: typewriter tagline
-    let idx = 0;
-    const t3 = setTimeout(() => {
-      intervalRef.current = setInterval(() => {
-        idx++;
-        setTagline(fullTagline.slice(0, idx));
-        if (idx >= fullTagline.length) {
-          clearInterval(intervalRef.current);
-          setPhase(3);
-        }
-      }, 45);
-    }, 900);
-    // Phase 3 → 4 (progress bar + complete) after ~2.1s
-    const t4 = setTimeout(() => {
-      setPhase(4);
-    }, 2100);
+    // Smooth progress counter to 100% over 2 seconds
+    const totalDuration = 2000;
+    const intervalTime = 20;
+    const increment = 100 / (totalDuration / intervalTime);
 
-    return () => {
-      clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4);
-      clearInterval(intervalRef.current);
-    };
-  }, []);
+    let currentProgress = 0;
+    const timer = setInterval(() => {
+      currentProgress += increment;
+      if (currentProgress >= 100) {
+        currentProgress = 100;
+        clearInterval(timer);
+        setTimeout(onDone, 300); // fade out delay
+      }
+      setProgress(currentProgress);
+    }, intervalTime);
+
+    return () => clearInterval(timer);
+  }, [onDone]);
 
   return (
     <motion.div
       className="loader"
-      exit={{ opacity: 0, scale: 1.04 }}
-      transition={{ duration: 0.55, ease: [0.4, 0, 0.2, 1] }}
+      exit={{ opacity: 0, scale: 0.98 }}
+      transition={{ duration: 0.4, ease: [0.43, 0.13, 0.23, 0.96] }}
     >
-      {/* Particle field */}
-      <div className="loader__particles">
-        {Array.from({ length: 18 }).map((_, i) => (
-          <div key={i} className="loader__particle" style={{
-            '--px': `${Math.random() * 100}%`,
-            '--py': `${Math.random() * 100}%`,
-            '--pd': `${(Math.random() * 4 + 2).toFixed(1)}s`,
-            '--ps': `${(Math.random() * 3 + 2).toFixed(1)}s`,
-          }} />
-        ))}
-      </div>
+      <div className="loader__radial-glow" />
 
-      <div className="loader__inner">
-        {/* Logo + ring */}
-        <motion.div
-          className="loader__logo-wrap"
-          initial={{ opacity: 0, scale: 0.6 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.55, ease: [0.34, 1.56, 0.64, 1] }}
-        >
-          {/* Outer glow halo */}
-          <div className="loader__halo" />
+      <div className="loader__content">
+        {/* Modern Logo Container with slowly rotating concentric circles */}
+        <div className="loader__logo-wrapper">
+          <motion.div
+            className="loader__logo-ring"
+            animate={{ rotate: 360 }}
+            transition={{ repeat: Infinity, duration: 4, ease: 'linear' }}
+          />
+          <motion.div
+            className="loader__logo-ring loader__logo-ring--reverse"
+            animate={{ rotate: -360 }}
+            transition={{ repeat: Infinity, duration: 5, ease: 'linear' }}
+          />
+          <img
+            src="/SDC-small.png"
+            alt="SDC Logo"
+            className="loader__brand-logo"
+          />
+        </div>
 
-          {/* Spinning SVG ring */}
-          <svg className="loader__ring-svg" viewBox="0 0 140 140" fill="none">
-            <circle cx="70" cy="70" r="62" stroke="rgba(94,163,255,0.08)" strokeWidth="2" />
-            <circle
-              cx="70" cy="70" r="62"
-              stroke="url(#ringGrad)"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeDasharray="80 310"
-              className="loader__ring-arc"
-            />
-            <defs>
-              <linearGradient id="ringGrad" x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#1565d8" />
-                <stop offset="1" stopColor="#00d4f5" />
-              </linearGradient>
-            </defs>
-          </svg>
-
-          {/* Counter-rotating inner ring */}
-          <svg className="loader__ring-svg loader__ring-svg--inner" viewBox="0 0 140 140" fill="none">
-            <circle
-              cx="70" cy="70" r="52"
-              stroke="url(#ringGrad2)"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeDasharray="30 296"
-              className="loader__ring-arc-inner"
-              opacity="0.5"
-            />
-            <defs>
-              <linearGradient id="ringGrad2" x1="140" y1="0" x2="0" y2="140" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#00b4d8" />
-                <stop offset="1" stopColor="#2979ff" />
-              </linearGradient>
-            </defs>
-          </svg>
-
-          {/* SDC Logo */}
-          <img src="/SDC.png" alt="SDC" className="loader__logo" />
-        </motion.div>
-
-        {/* SDC brand name */}
-        <motion.div
-          className="loader__brand"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: phase >= 1 ? 1 : 0, y: phase >= 1 ? 0 : 12 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className="loader__brand-name">SDC</span>
-        </motion.div>
-
-        {/* Typewriter tagline */}
-        <motion.p
-          className="loader__tagline"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: phase >= 2 ? 1 : 0 }}
-          transition={{ duration: 0.3 }}
-        >
-          {tagline}
-          <span className="loader__cursor">|</span>
-        </motion.p>
-
-        {/* Progress bar */}
-        <motion.div
-          className="loader__bar-wrap"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: phase >= 1 ? 1 : 0, y: phase >= 1 ? 0 : 8 }}
-          transition={{ duration: 0.3 }}
-        >
-          <div className="loader__bar">
-            <motion.div
-              className="loader__bar-fill"
-              initial={{ width: 0 }}
-              animate={{ width: phase >= 4 ? '100%' : '0%' }}
-              transition={{ duration: 1.0, ease: [0.4, 0, 0.2, 1] }}
-              onAnimationComplete={() => {
-                if (phase >= 4) setTimeout(onDone, 200);
-              }}
-            />
+        {/* Clean text + progress */}
+        <div className="loader__meta">
+          <h2 className="loader__brand-title">SOFTWARE DEVELOPMENT CLUB</h2>
+          <p className="loader__brand-subtitle">Karpagam College of Engineering</p>
+          
+          <div className="loader__progress-container">
+            <div className="loader__progress-track">
+              <div
+                className="loader__progress-bar"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            <div className="loader__progress-percentage">
+              {Math.round(progress)}%
+            </div>
           </div>
-          <motion.span
-            className="loader__bar-label"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: phase >= 4 ? 1 : 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            Initializing...
-          </motion.span>
-        </motion.div>
+        </div>
       </div>
     </motion.div>
   );
@@ -201,12 +128,32 @@ function ScrollTop() {
   );
 }
 
+function LandingPage() {
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <WhySDC />
+        <About />
+        <Projects />
+        <Events />
+        <Team />
+        <Register />
+        <Contact />
+      </main>
+      <Footer />
+      <ScrollTop />
+    </>
+  );
+}
+
 // ─── App ───────────────────────────────────────────────────────────────────────
 export default function App() {
   const [loading, setLoading] = useState(true);
 
   return (
-    <>
+    <BrowserRouter>
       <AnimatePresence>
         {loading && <Loader key="loader" onDone={() => setLoading(false)} />}
       </AnimatePresence>
@@ -217,21 +164,14 @@ export default function App() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
         >
-          <Navbar />
-          <main>
-            <Hero />
-            <WhySDC />
-            <About />
-            <Projects />
-            <Events />
-            <Team />
-            <Register />
-            <Contact />
-          </main>
-          <Footer />
-          <ScrollTop />
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/admin" element={<AdminDashboard />} />
+            {/* Catch-all — redirect unknown routes back to home */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
         </motion.div>
       )}
-    </>
+    </BrowserRouter>
   );
 }

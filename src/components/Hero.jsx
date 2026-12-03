@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
+import { scrollToId } from '../utils/scroll';
 import './Hero.css';
 
 // Particle canvas background
@@ -93,7 +94,7 @@ const codeSnippets = [
 
 export default function Hero() {
   const scrollToNext = () => {
-    document.getElementById('why-sdc')?.scrollIntoView({ behavior: 'smooth' });
+    scrollToId('why-sdc');
   };
 
   return (
@@ -133,7 +134,7 @@ export default function Hero() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.34, 1.56, 0.64, 1] }}
         >
-          <img src="/SDC.png" alt="SDC Logo" className="hero__logo" />
+          <img src="/SDC-small.png" alt="SDC Logo" className="hero__logo" />
         </motion.div>
 
         {/* Badge */}
@@ -208,14 +209,14 @@ export default function Hero() {
           <a
             href="#register"
             className="btn-primary hero__cta-btn"
-            onClick={e => { e.preventDefault(); document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' }); }}
+            onClick={e => { e.preventDefault(); scrollToId('register'); }}
           >
             Join SDC Now <ArrowRight size={16} />
           </a>
           <a
             href="#projects"
             className="btn-outline hero__cta-btn"
-            onClick={e => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }}
+            onClick={e => { e.preventDefault(); scrollToId('projects'); }}
           >
             <GithubIcon size={16} /> Explore Projects
           </a>

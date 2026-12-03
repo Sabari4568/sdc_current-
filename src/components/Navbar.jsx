@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { navLinks } from '../data';
+import { scrollToId } from '../utils/scroll';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -43,9 +44,7 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   const scrollTo = (href) => {
-    const id = href.replace('#', '');
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    scrollToId(href);
     setMobileOpen(false);
   };
 
@@ -60,7 +59,7 @@ export default function Navbar() {
         <div className="navbar__inner container">
           {/* Logo */}
           <button className="navbar__brand" onClick={() => scrollTo('#hero')}>
-            <img src="/SDC.png" alt="SDC Logo" className="navbar__logo" />
+            <img src="/SDC-small.png" alt="SDC Logo" className="navbar__logo" />
             <div className="navbar__brand-text">
               <span className="navbar__brand-name">SDC</span>
               <span className="navbar__brand-sub">Software Development Club</span>
@@ -128,7 +127,7 @@ export default function Navbar() {
             >
               {/* Drawer header */}
               <div className="navbar__drawer-header">
-                <img src="/SDC.png" alt="SDC" className="navbar__drawer-logo" />
+                <img src="/SDC-small.png" alt="SDC" className="navbar__drawer-logo" />
                 <div>
                   <div className="navbar__brand-name" style={{ fontSize: '1.2rem' }}>SDC</div>
                   <div className="navbar__brand-sub">Software Development Club</div>
