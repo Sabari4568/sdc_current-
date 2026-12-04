@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from './BrandIcons';
 import SectionBg from './SectionBg';
+import SpotlightCard from './SpotlightCard';
 import TeamMemberPhoto from './TeamMemberPhoto';
 import teamData from '../data/team.json';
 import './Team.css';
@@ -173,6 +174,7 @@ function MemberModal({ member, tierLabel, onClose }) {
                     key={key}
                     href={href}
                     className="tm-modal__contact-btn"
+                    data-platform={key.startsWith('phone') ? 'phone' : key}
                     title={label}
                     {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   >
@@ -331,48 +333,53 @@ function MemberCard({ member, index, tierLabel, onOpenProfile }) {
   return (
     <motion.article
       ref={ref}
-      className="tc-card"
-      style={{ '--ac': member.color || '#2979ff' }}
       initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: (index % 8) * 0.07, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -6, transition: { duration: 0.2 } }}
+      style={{ display: 'flex' }}
     >
-      <div className="tc-card__bar" />
+      <SpotlightCard
+        className="tc-card"
+        spotlightColor={member.color || '#6366f1'}
+        style={{ '--ac': member.color || '#6366f1', width: '100%' }}
+      >
+        <div className="tc-card__bar" />
 
-      <div className="tc-card__content">
-        {/* 1. Profile Image */}
-        <div className="tc-card__image-container">
-          <TeamMemberPhoto member={member} />
+        <div className="tc-card__content">
+          {/* 1. Profile Image */}
+          <div className="tc-card__image-container">
+            <TeamMemberPhoto member={member} />
+          </div>
+
+          {/* 2. Member Name */}
+          <h3 className="tc-card__name">{member.name}</h3>
+
+          {/* 3. Role Badge */}
+          <span className="tc-card__role">{member.position}</span>
+
+          {/* 4. Academic Year / Department */}
+          <span className="tc-card__year">{academicMeta}</span>
         </div>
-
-        {/* 2. Member Name */}
-        <h3 className="tc-card__name">{member.name}</h3>
-
-        {/* 3. Role Badge */}
-        <span className="tc-card__role">{member.position}</span>
-
-        {/* 4. Academic Year / Department */}
-        <span className="tc-card__year">{academicMeta}</span>
-      </div>
 
       {/* Bottom Action Area: Dedicated Socials + Separate View Profile Button */}
       <div className="tc-card__footer">
         {socialLinks.length > 0 && (
           <div className="tc-card__socials" aria-label={`${member.name} links`}>
-            {socialLinks.map(({ key, label, href, external, Icon }) => (
-              <a
-                key={key}
-                href={href}
-                className="tc-card__social-btn"
-                title={label}
-                aria-label={`${member.name} ${label}`}
-                onClick={(e) => e.stopPropagation()}
-                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              >
-                <Icon size={14} />
-              </a>
-            ))}
+                {socialLinks.map(({ key, label, href, external, Icon }) => (
+                  <a
+                    key={key}
+                    href={href}
+                    className="tc-card__social-btn"
+                    data-platform={key.startsWith('phone') ? 'phone' : key}
+                    title={label}
+                    aria-label={`${member.name} ${label}`}
+                    onClick={(e) => e.stopPropagation()}
+                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    <Icon size={14} />
+                  </a>
+                ))}
           </div>
         )}
 
@@ -389,6 +396,7 @@ function MemberCard({ member, index, tierLabel, onOpenProfile }) {
       </div>
 
       <div className="tc-card__glow" />
+      </SpotlightCard>
     </motion.article>
   );
 }
@@ -403,18 +411,21 @@ function Group({ title, desc, icon: Icon, iconColor, children }) {
     <div className="tg" ref={ref}>
       <motion.div
         className="tg__header"
-        initial={{ opacity: 0, x: -20 }}
-        animate={inView ? { opacity: 1, x: 0 } : {}}
-        transition={{ duration: 0.5 }}
+        initial={{ opacity: 0, y: 14 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.45 }}
       >
-        <span className="tg__icon" style={{ '--ic': iconColor }}>
-          <Icon size={16} strokeWidth={1.9} color={iconColor} />
-        </span>
-        <div>
-          <h3 className="tg__title">{title}</h3>
-          {desc && <p className="tg__desc">{desc}</p>}
+        <div className="tg__line tg__line--left" />
+        <div className="tg__header-center">
+          <span className="tg__icon" style={{ '--ic': iconColor }}>
+            <Icon size={16} strokeWidth={1.9} color={iconColor} />
+          </span>
+          <div>
+            <h3 className="tg__title">{title}</h3>
+            {desc && <p className="tg__desc">{desc}</p>}
+          </div>
         </div>
-        <div className="tg__line" />
+        <div className="tg__line tg__line--right" />
       </motion.div>
       {children}
     </div>
@@ -488,7 +499,7 @@ export default function Team() {
                 title="Faculty Coordinators"
                 desc="Academic mentors guiding our vision"
                 icon={GraduationCap}
-                iconColor="#5ea3ff"
+                iconColor="#38bdf8"
               >
                 <div className="tg__grid tg__grid--lg">
                   {faculty.map((m, i) => (
@@ -510,7 +521,7 @@ export default function Team() {
                 title="Student Leadership"
                 desc="Driving the club forward every day"
                 icon={Star}
-                iconColor="#00d4f5"
+                iconColor="#fbbf24"
               >
                 <div className="tg__grid tg__grid--lg">
                   {leadership.map((m, i) => (
@@ -532,7 +543,7 @@ export default function Team() {
                 title="President's Team"
                 desc="Supporting executive operations"
                 icon={Shield}
-                iconColor="#2979ff"
+                iconColor="#a855f7"
               >
                 <div className="tg__grid tg__grid--md">
                   {presidents.map((m, i) => (
@@ -554,7 +565,7 @@ export default function Team() {
                 title="Core Team"
                 desc="The operational backbone of SDC"
                 icon={Zap}
-                iconColor="#00d4f5"
+                iconColor="#10b981"
               >
                 <div className="tg__grid tg__grid--md">
                   {core.map((m, i) => (
@@ -576,7 +587,7 @@ export default function Team() {
                 title="Development Team"
                 desc="Building products & leading technical domains"
                 icon={Code2}
-                iconColor="#00b4d8"
+                iconColor="#ec4899"
               >
                 <div className="tg__grid tg__grid--md">
                   {development.map((m, i) => (

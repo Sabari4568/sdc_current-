@@ -3,6 +3,7 @@ import { useInView } from 'react-intersection-observer';
 import { whySdcCards } from '../data';
 import DynIcon from './DynIcon';
 import SectionBg from './SectionBg';
+import SpotlightCard from './SpotlightCard';
 import './WhySDC.css';
 
 function Card({ card, index }) {
@@ -11,22 +12,24 @@ function Card({ card, index }) {
   return (
     <motion.div
       ref={ref}
-      className="why-card"
       initial={{ opacity: 0, y: 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: (index % 4) * 0.1 }}
       whileHover={{ y: -6, transition: { duration: 0.2 } }}
+      style={{ display: 'flex' }}
     >
-      <div className="why-card__glow" style={{ '--card-color': card.color }} />
+      <SpotlightCard className="why-card" spotlightColor={card.color} style={{ width: '100%' }}>
+        <div className="why-card__glow" style={{ '--card-color': card.color }} />
 
-      {/* Rich icon instead of emoji */}
-      <div className="why-card__icon" style={{ '--card-color': card.color }}>
-        <DynIcon name={card.icon} size={26} color={card.color} strokeWidth={1.6} />
-      </div>
+        {/* Rich icon instead of emoji */}
+        <div className="why-card__icon" style={{ '--card-color': card.color }}>
+          <DynIcon name={card.icon} size={26} color={card.color} strokeWidth={1.6} />
+        </div>
 
-      <h3 className="why-card__title">{card.title}</h3>
-      <p className="why-card__desc">{card.description}</p>
-      <div className="why-card__line" style={{ '--card-color': card.color }} />
+        <h3 className="why-card__title">{card.title}</h3>
+        <p className="why-card__desc">{card.description}</p>
+        <div className="why-card__line" style={{ '--card-color': card.color }} />
+      </SpotlightCard>
     </motion.div>
   );
 }

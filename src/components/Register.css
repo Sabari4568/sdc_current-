@@ -1,18 +1,57 @@
-.register {
-  background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%);
+.register-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(3, 5, 22, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  overflow-y: auto;
+}
+
+.register-modal {
   position: relative;
-  overflow: hidden;
+  width: min(980px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.7);
+}
+
+.register-modal__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.register-modal__close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: rotate(90deg);
 }
 
 .register-wrapper {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 300px 1fr;
   gap: 0;
-  background: rgba(13, 17, 64, 0.5);
-  border: 1px solid rgba(94, 163, 255, 0.12);
-  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(13, 17, 64, 0.96), rgba(5, 5, 26, 0.98));
+  border: 1px solid rgba(94, 163, 255, 0.22);
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.4);
 }
 
 /* Side panel */
@@ -136,7 +175,7 @@
 }
 
 .form-input::placeholder {
-  color: var(--gray-600);
+  color: rgba(255, 255, 255, 0.58);
 }
 
 .form-input:focus {
@@ -146,7 +185,7 @@
 
 .form-select {
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238890a8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ffffff' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.9rem center;
   padding-right: 2.5rem;

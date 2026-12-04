@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy-950: #05051a;
-  --color-navy-900: #080828;
-  --color-navy-800: #0d1140;
-  --color-navy-700: #121755;
-  --color-navy-600: #1a1e6e;
-  --color-navy-500: #1e2480;
-  --color-blue-600: #0f4da8;
-  --color-blue-500: #1565d8;
-  --color-blue-400: #2979ff;
-  --color-blue-300: #5ea3ff;
-  --color-cyan-500: #00b4d8;
-  --color-cyan-400: #00d4f5;
-  --color-cyan-300: #48e8ff;
+  --color-navy-950: #07080d;
+  --color-navy-900: #0b0d14;
+  --color-navy-800: #111420;
+  --color-navy-700: #181c2c;
+  --color-navy-600: #22273d;
+  --color-navy-500: #2d3452;
+  --color-blue-600: #4f46e5;
+  --color-blue-500: #6366f1;
+  --color-blue-400: #818cf8;
+  --color-blue-300: #a5b4fc;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-300: #67e8f9;
   
-  --color-gray-100: #f0f2f8;
-  --color-gray-200: #d8dce8;
-  --color-gray-300: #b0b8cc;
-  --color-gray-400: #8890a8;
-  --color-gray-500: #606880;
-  --color-gray-600: #404858;
-  --color-gray-700: #2a3040;
+  --color-gray-100: #ffffff;
+  --color-gray-200: #ffffff;
+  --color-gray-300: rgba(255, 255, 255, 0.94);
+  --color-gray-400: rgba(255, 255, 255, 0.88);
+  --color-gray-500: rgba(255, 255, 255, 0.82);
+  --color-gray-600: rgba(255, 255, 255, 0.76);
+  --color-gray-700: rgba(255, 255, 255, 0.7);
   --color-gray-800: #181e2c;
   --color-gray-900: #0e1118;
 
@@ -41,45 +41,47 @@
 /* ===== CSS DESIGN SYSTEM ===== */
 /* Color palette derived from SDC logo */
 :root {
-  /* Primary brand colors from logo */
-  --navy-950: #05051a;
-  --navy-900: #080828;
-  --navy-800: #0d1140;
-  --navy-700: #121755;
-  --navy-600: #1a1e6e;
-  --navy-500: #1e2480;
-  --blue-600: #0f4da8;
-  --blue-500: #1565d8;
-  --blue-400: #2979ff;
-  --blue-300: #5ea3ff;
-  --cyan-500: #00b4d8;
-  --cyan-400: #00d4f5;
-  --cyan-300: #48e8ff;
+  /* Obsidian & Indigo-Violet-Cyan brand palette */
+  --navy-950: #07080d;
+  --navy-900: #0b0d14;
+  --navy-800: #111420;
+  --navy-700: #181c2c;
+  --navy-600: #22273d;
+  --navy-500: #2d3452;
+  --blue-600: #4f46e5;
+  --blue-500: #6366f1;
+  --blue-400: #818cf8;
+  --blue-300: #a5b4fc;
+  --cyan-500: #06b6d4;
+  --cyan-400: #22d3ee;
+  --cyan-300: #67e8f9;
+  --violet-500: #8b5cf6;
+  --violet-400: #a78bfa;
 
-  /* Neutral palette */
+  /* Neutral palette — crisp white hierarchy for dark navy theme */
   --white: #ffffff;
-  --gray-100: #f0f2f8;
-  --gray-200: #d8dce8;
-  --gray-300: #b0b8cc;
-  --gray-400: #8890a8;
-  --gray-500: #606880;
-  --gray-600: #404858;
-  --gray-700: #2a3040;
+  --gray-100: #ffffff;
+  --gray-200: #ffffff;
+  --gray-300: rgba(255, 255, 255, 0.94);
+  --gray-400: rgba(255, 255, 255, 0.88);
+  --gray-500: rgba(255, 255, 255, 0.82);
+  --gray-600: rgba(255, 255, 255, 0.76);
+  --gray-700: rgba(255, 255, 255, 0.7);
   --gray-800: #181e2c;
   --gray-900: #0e1118;
 
   /* Gradients */
-  --gradient-brand: linear-gradient(135deg, #1a1e6e 0%, #1565d8 50%, #00b4d8 100%);
-  --gradient-hero: linear-gradient(135deg, #05051a 0%, #0d1140 40%, #1a1e6e 100%);
-  --gradient-card: linear-gradient(145deg, rgba(21, 101, 216, 0.08), rgba(0, 180, 216, 0.05));
-  --gradient-accent: linear-gradient(90deg, #1565d8, #00b4d8);
-  --gradient-text: linear-gradient(135deg, #5ea3ff, #00d4f5);
-  --gradient-glow: radial-gradient(ellipse at center, rgba(21, 101, 216, 0.3) 0%, transparent 70%);
+  --gradient-brand: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #06b6d4 100%);
+  --gradient-hero: linear-gradient(135deg, #07080d 0%, #111322 50%, #090a10 100%);
+  --gradient-card: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+  --gradient-accent: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);
+  --gradient-text: linear-gradient(135deg, #a5b4fc 0%, #c084fc 50%, #22d3ee 100%);
+  --gradient-glow: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.28) 0%, transparent 70%);
 
   /* Glass effects */
-  --glass-bg: rgba(13, 17, 64, 0.6);
-  --glass-border: rgba(94, 163, 255, 0.15);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glass-bg: rgba(17, 19, 30, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 
   /* Shadows */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
@@ -101,7 +103,7 @@
   --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Spacing */
-  --section-pad: clamp(2.2rem, 4.5vw, 3.5rem);
+  --section-pad: clamp(2.5rem, 4vw, 3.75rem);
 }
 
 /* ===== RESET & BASE ===== */
@@ -140,22 +142,19 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
+  color: var(--white);
 }
 
-
-/* Subtle scanline overlay — dev-monitor CRT feel, above everything */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  pointer-events: none;
-  background: repeating-linear-gradient(0deg,
-      transparent,
-      transparent 3px,
-      rgba(0, 0, 0, 0.015) 3px,
-      rgba(0, 0, 0, 0.015) 4px);
+::selection {
+  background: rgba(0, 180, 216, 0.35);
+  color: var(--white);
 }
+
+:focus-visible {
+  outline: 2px solid var(--cyan-400);
+  outline-offset: 2px;
+}
+
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
@@ -177,9 +176,10 @@ body::before {
 
 /* ===== UTILITY CLASSES ===== */
 .container {
-  max-width: 1240px;
+  width: 100%;
+  max-width: 1680px;
   margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2rem);
+  padding: 0 clamp(0.9rem, 1.8vw, 1.5rem);
 }
 
 .section-pad {

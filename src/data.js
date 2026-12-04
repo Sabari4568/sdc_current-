@@ -16,49 +16,49 @@ export const whySdcCards = [
     icon: 'rocket',
     title: 'Build Real Projects',
     description: 'Work on production-grade software used by real users. Gain hands-on experience that goes beyond classroom theory.',
-    color: '#2979ff',
+    color: '#ff6b6b',
   },
   {
     icon: 'users',
     title: 'Collaborate & Network',
     description: 'Connect with fellow developers, seniors, alumni, and industry professionals. Build relationships that last a lifetime.',
-    color: '#00b4d8',
+    color: '#00d4f5',
   },
   {
     icon: 'lightbulb',
     title: 'Innovate & Create',
     description: 'Turn your ideas into reality. Participate in ideathons, design sprints, and build solutions to real-world problems.',
-    color: '#5ea3ff',
+    color: '#fbbf24',
   },
   {
     icon: 'trophy',
     title: 'Win Hackathons',
     description: 'Compete in national and international hackathons as a team. Learn to perform under pressure and deliver results.',
-    color: '#00d4f5',
+    color: '#f59e0b',
   },
   {
     icon: 'globe',
     title: 'Open Source',
     description: 'Contribute to global open-source projects. Build a public portfolio on GitHub that speaks louder than any resume.',
-    color: '#48e8ff',
+    color: '#10b981',
   },
   {
     icon: 'trending-up',
     title: 'Career Growth',
     description: 'Get mentorship, technical guidance, resume reviews, and referrals. Many of our alumni are placed at top tech companies.',
-    color: '#2979ff',
+    color: '#a855f7',
   },
   {
     icon: 'wrench',
     title: 'Learn by Doing',
     description: 'Workshops, bootcamps, code reviews, and peer learning sessions every week. Level up your skills faster than ever.',
-    color: '#00b4d8',
+    color: '#38bdf8',
   },
   {
     icon: 'layers',
     title: 'Full-Stack Exposure',
     description: 'Explore web dev, mobile apps, AI/ML, DevOps, UI/UX, and more. Find your niche and master it with expert guidance.',
-    color: '#5ea3ff',
+    color: '#ec4899',
   },
 ];
 
@@ -95,7 +95,7 @@ export const projects = [
     tech: ['React', 'Node.js', 'MongoDB', 'Socket.io'],
     github: '#',
     demo: '#',
-    color: '#2979ff',
+    color: '#38bdf8',
   },
   {
     id: 2,
@@ -105,7 +105,7 @@ export const projects = [
     tech: ['Next.js', 'WebRTC', 'Redis', 'Docker'],
     github: '#',
     demo: '#',
-    color: '#00b4d8',
+    color: '#10b981',
   },
   {
     id: 3,
@@ -115,7 +115,7 @@ export const projects = [
     tech: ['Python', 'TensorFlow', 'FastAPI', 'React'],
     github: '#',
     demo: '#',
-    color: '#5ea3ff',
+    color: '#a855f7',
   },
   {
     id: 4,
@@ -125,7 +125,7 @@ export const projects = [
     tech: ['Vue.js', 'Firebase', 'Tailwind', 'Node.js'],
     github: '#',
     demo: '#',
-    color: '#00d4f5',
+    color: '#f59e0b',
   },
   {
     id: 5,
@@ -135,7 +135,7 @@ export const projects = [
     tech: ['React', 'GitHub API', 'Vite', 'CSS'],
     github: '#',
     demo: '#',
-    color: '#2979ff',
+    color: '#ec4899',
   },
   {
     id: 6,
@@ -145,7 +145,7 @@ export const projects = [
     tech: ['Flutter', 'Firebase', 'Stripe', 'Go'],
     github: '#',
     demo: '#',
-    color: '#00b4d8',
+    color: '#00d4f5',
   },
 ];
 
@@ -158,7 +158,7 @@ export const events = {
       description: 'Our flagship 24-hour hackathon open to all students. Build innovative solutions, win prizes, and get mentored by industry experts.',
       type: 'Hackathon',
       registration: '#',
-      color: '#2979ff',
+      color: '#f59e0b',
       icon: 'trophy',
     },
     {
@@ -168,7 +168,7 @@ export const events = {
       description: 'An intensive 1-day bootcamp covering React, Node.js, and full-stack development best practices for beginners.',
       type: 'Workshop',
       registration: '#',
-      color: '#00b4d8',
+      color: '#00d4f5',
       icon: 'monitor',
     },
     {
@@ -178,7 +178,7 @@ export const events = {
       description: 'A community event to contribute to open-source projects together. Mentors will guide first-time contributors through their first PRs.',
       type: 'Community',
       registration: '#',
-      color: '#5ea3ff',
+      color: '#10b981',
       icon: 'git-branch',
     },
   ],
@@ -189,7 +189,7 @@ export const events = {
       date: 'December 10, 2025',
       description: 'A 3-hour competitive coding sprint with 120+ participants. Problems ranged from algorithms to real-world system design.',
       type: 'Competition',
-      color: '#00d4f5',
+      color: '#fbbf24',
       icon: 'zap',
     },
     {
@@ -198,7 +198,7 @@ export const events = {
       date: 'November 22, 2025',
       description: 'A Figma-based design competition where teams reimagined the college website UI. Industry designers judged the entries.',
       type: 'Workshop',
-      color: '#5ea3ff',
+      color: '#ec4899',
       icon: 'palette',
     },
     {
@@ -207,7 +207,7 @@ export const events = {
       date: 'October 15, 2025',
       description: 'Hands-on session on version control, branching strategies, PRs, and collaborative development workflows.',
       type: 'Workshop',
-      color: '#2979ff',
+      color: '#f97316',
       icon: 'git-pull-request',
     },
     {
@@ -216,7 +216,7 @@ export const events = {
       date: 'September 5, 2025',
       description: 'Introduction to machine learning fundamentals using Python and scikit-learn, attended by 80+ enthusiastic students.',
       type: 'Workshop',
-      color: '#00b4d8',
+      color: '#a855f7',
       icon: 'cpu',
     },
   ],

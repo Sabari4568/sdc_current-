@@ -1,4 +1,4 @@
-import { Heart, Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
+import { Heart, Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
 import { GithubIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from './BrandIcons';
 import siteData from '../data/data.json';
 import { scrollToId } from '../utils/scroll';
@@ -19,11 +19,10 @@ const quickLinks = [
   { label: 'Projects',  href: '#projects' },
   { label: 'Events',    href: '#events' },
   { label: 'Team',      href: '#team' },
-  { label: 'Register',  href: '#register' },
   { label: 'Contact',   href: '#contact' },
 ];
 
-export default function Footer() {
+export default function Footer({ onOpenRegister }) {
   const scrollTo = (href) => {
     scrollToId(href);
   };
@@ -34,6 +33,21 @@ export default function Footer() {
       <div className="footer__top-line" />
 
       <div className="container">
+        {/* ── Top CTA strip ── */}
+        {onOpenRegister && (
+          <div className="footer__cta-strip">
+            <div>
+              <h3 className="footer__cta-title">Ready to build something impactful?</h3>
+              <p className="footer__cta-sub">
+                Join 200+ student developers, designers, and innovators at KCE.
+              </p>
+            </div>
+            <button type="button" className="btn-primary footer__cta-btn" onClick={onOpenRegister}>
+              Join SDC Now <ArrowRight size={16} />
+            </button>
+          </div>
+        )}
+
         {/* ── Main footer body ── */}
         <div className="footer__body">
 
@@ -78,6 +92,12 @@ export default function Footer() {
                   {l.label}
                 </button>
               ))}
+              {onOpenRegister && (
+                <button className="footer__nav-link" onClick={onOpenRegister}>
+                  <span className="footer__nav-arrow">›</span>
+                  Join SDC
+                </button>
+              )}
             </div>
           </div>
 

@@ -1,0 +1,25 @@
+.spotlight-card {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.spotlight-card__beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--spotlight-color, #6366f1) 18%, transparent),
+    transparent 75%
+  );
+  z-index: 1;
+}
+
+.spotlight-card:hover .spotlight-card__beam {
+  opacity: 1;
+}
+

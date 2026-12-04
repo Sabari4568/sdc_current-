@@ -207,6 +207,131 @@
   letter-spacing: 0.12em;
 }
 
+/* Active Loader layout classes used by App.jsx */
+.loader__radial-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(21, 101, 216, 0.28) 0%, rgba(0, 180, 216, 0.1) 45%, transparent 70%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.loader__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.loader__logo-wrapper {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader__logo-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--blue-400);
+  border-right-color: rgba(0, 212, 245, 0.45);
+}
+
+.loader__logo-ring--reverse {
+  inset: 10px;
+  border-top-color: transparent;
+  border-right-color: transparent;
+  border-bottom-color: var(--cyan-400);
+  border-left-color: rgba(94, 163, 255, 0.4);
+}
+
+.loader__brand-logo {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 18px rgba(21, 101, 216, 0.6));
+}
+
+.loader__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.loader__brand-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--white);
+  margin: 0;
+}
+
+.loader__brand-subtitle {
+  font-size: 0.82rem;
+  color: var(--gray-300);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+
+.loader__progress-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.loader__progress-track {
+  width: 220px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.loader__progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #1565d8, #00d4f5);
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+
+.loader__progress-percentage {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--white);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SCROLL PROGRESS BAR
+═══════════════════════════════════════════════════════════ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue-400), var(--cyan-400));
+  transform-origin: 0%;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(0, 212, 245, 0.6);
+}
+
 /* ═══════════════════════════════════════════════════════════
    SCROLL TO TOP
 ═══════════════════════════════════════════════════════════ */

@@ -1,5 +1,5 @@
-import { useEffect, useState, useRef, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useState, lazy, Suspense } from 'react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -11,26 +11,18 @@ import Team from './components/Team';
 import Register from './components/Register';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import AdminDashboard from './components/AdminDashboard';
+import LoadingSpinner from './components/LoadingSpinner';
 import './App.css';
 
-// ─── Seeded particles (stable across renders) ──────────────────────────────────
-const PARTICLES = Array.from({ length: 24 }, (_, i) => ({
-  id: i,
-  px: `${(i * 37 + 11) % 100}%`,
-  py: `${(i * 53 + 7) % 100}%`,
-  pd: `${((i * 1.3 + 2) % 4 + 2).toFixed(1)}s`,
-  ps: `${((i * 0.9 + 2) % 3 + 2).toFixed(1)}s`,
-  type: i % 3,   // 0 = dot, 1 = diamond, 2 = cross
-}));
+const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
 
 // ─── Clean Professional Loader ───────────────────────────────────────────────
 function Loader({ onDone }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // Smooth progress counter to 100% over 2 seconds
-    const totalDuration = 2000;
+    // Fast 650ms intro progress on first session load
+    const totalDuration = 650;
     const intervalTime = 20;
     const increment = 100 / (totalDuration / intervalTime);
 
@@ -40,7 +32,8 @@ function Loader({ onDone }) {
       if (currentProgress >= 100) {
         currentProgress = 100;
         clearInterval(timer);
-        setTimeout(onDone, 300); // fade out delay
+        sessionStorage.setItem('sdc_loaded', '1');
+        setTimeout(onDone, 150);
       }
       setProgress(currentProgress);
     }, intervalTime);
@@ -128,21 +121,42 @@ function ScrollTop() {
   );
 }
 
+// ─── Top Scroll Progress Bar ──────────────────────────────────────────────────
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />;
+}
+
 function LandingPage() {
+  const [registerOpen, setRegisterOpen] = useState(false);
+
+  useEffect(() => {
+    const onOpen = () => setRegisterOpen(true);
+    window.addEventListener('open-sdc-register', onOpen);
+    return () => window.removeEventListener('open-sdc-register', onOpen);
+  }, []);
+
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <main>
-        <Hero />
+        <Hero onOpenRegister={() => setRegisterOpen(true)} />
         <WhySDC />
         <About />
         <Projects />
         <Events />
         <Team />
-        <Register />
         <Contact />
       </main>
-      <Footer />
+      <Footer onOpenRegister={() => setRegisterOpen(true)} />
+      <Register isOpen={registerOpen} onClose={() => setRegisterOpen(false)} />
       <ScrollTop />
     </>
   );
@@ -150,7 +164,7 @@ function LandingPage() {
 
 // ─── App ───────────────────────────────────────────────────────────────────────
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !sessionStorage.getItem('sdc_loaded'));
 
   return (
     <BrowserRouter>
@@ -162,14 +176,16 @@ export default function App() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.35 }}
         >
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/admin" element={<AdminDashboard />} />
-            {/* Catch-all — redirect unknown routes back to home */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <Suspense fallback={<LoadingSpinner fullPage message="Loading..." />}>
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/admin" element={<AdminDashboard />} />
+              {/* Catch-all — redirect unknown routes back to home */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
         </motion.div>
       )}
     </BrowserRouter>

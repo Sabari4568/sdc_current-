@@ -4,6 +4,10 @@
  */
 export const scrollToId = (id) => {
   const targetId = id.replace('#', '');
+  if (targetId === 'register') {
+    window.dispatchEvent(new CustomEvent('open-sdc-register'));
+    return;
+  }
   const el = document.getElementById(targetId);
   if (el) {
     const navbarHeight = 85; // Offset to clear the sticky navbar

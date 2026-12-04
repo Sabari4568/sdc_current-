@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-import { User, Mail, Phone, BookOpen, Code2, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
-import SectionBg from './SectionBg';
+import { User, Mail, Phone, BookOpen, Code2, CheckCircle2, Loader2, Sparkles, X } from 'lucide-react';
 import { submitMembershipForm } from '../services/googleSheetsService';
 import './Register.css';
 
@@ -19,8 +17,7 @@ const interests = [
   'Game Development',
 ];
 
-export default function Register() {
-  const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
+export default function Register({ isOpen, onClose }) {
   const [form, setForm] = useState({
     name: '', email: '', phone: '', year: '', branch: '', registerNumber: '', interests: [],
   });
@@ -28,6 +25,21 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
   const [focused, setFocused] = useState({});
   const [error, setError] = useState(null);
+
+  // Close on Escape and lock body scroll while modal is open
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen, onClose]);
 
   // Auto-reset form 4 seconds after successful submission
   useEffect(() => {
@@ -98,62 +110,64 @@ export default function Register() {
   };
 
   return (
-    <section id="register" className="section-pad register">
-      <SectionBg variant="code-rain" />
-      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+    <AnimatePresence>
+      {isOpen && (
         <motion.div
-          ref={ref}
-          className="section-header"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          className="register-modal-overlay"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="register-modal-title"
         >
-          <span className="section-badge">✦ Join Us</span>
-          <h2 className="section-title">
-            Become a Member of
-            <br />
-            <span className="gradient-text">SDC</span>
-          </h2>
-          <div className="section-divider" />
-          <p className="section-subtitle">
-            Take the first step into a community that will transform your technical journey.
-            Fill in your details and we'll reach out to you shortly.
-          </p>
-        </motion.div>
+          <motion.div
+            className="register-modal"
+            initial={{ opacity: 0, scale: 0.94, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 24 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="register-modal__close"
+              onClick={onClose}
+              aria-label="Close registration form"
+            >
+              <X size={18} />
+            </button>
 
-        <motion.div
-          className="register-wrapper"
-          initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.2, duration: 0.6 }}
-        >
-          {/* Decorative side panel */}
-          <div className="register-side">
-            <div className="register-side__content">
-              <img src="/SDC-small.png" alt="SDC" className="register-side__logo" />
-              <h3 className="register-side__title">Join the Club</h3>
-              <p className="register-side__desc">
-                Be part of a community that codes, collaborates, and creates impact.
-              </p>
-              <ul className="register-side__perks">
-                {[
-                  'Access to exclusive workshops',
-                  'Hackathon team invitations',
-                  'Mentorship from seniors',
-                  'Real project experience',
-                  'Certificate of membership',
-                ].map((p, i) => (
-                  <li key={i} className="register-side__perk">
-                    <CheckCircle2 size={15} color="#00b4d8" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+            <div className="register-wrapper">
+              {/* Decorative side panel */}
+              <div className="register-side">
+                <div className="register-side__content">
+                  <img src="/SDC-small.png" alt="SDC" className="register-side__logo" />
+                  <h3 id="register-modal-title" className="register-side__title">Join SDC</h3>
+                  <p className="register-side__desc">
+                    Be part of a community that codes, collaborates, and creates real-world impact.
+                  </p>
+                  <ul className="register-side__perks">
+                    {[
+                      'Access to exclusive workshops',
+                      'Hackathon team invitations',
+                      'Mentorship from seniors',
+                      'Real project experience',
+                      'Certificate of membership',
+                    ].map((p, i) => (
+                      <li key={i} className="register-side__perk">
+                        <CheckCircle2 size={15} color="#00b4d8" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
 
-          {/* Form */}
-          <div className="register-form-wrap">
+              {/* Form */}
+              <div className="register-form-wrap">
             <AnimatePresence mode="wait">
               {submitted ? (
                 <motion.div
@@ -330,9 +344,11 @@ export default function Register() {
                 </motion.form>
               )}
             </AnimatePresence>
-          </div>
+              </div>
+            </div>
+          </motion.div>
         </motion.div>
-      </div>
-    </section>
+      )}
+    </AnimatePresence>
   );
 }

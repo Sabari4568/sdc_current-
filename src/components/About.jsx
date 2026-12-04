@@ -105,28 +105,28 @@ export default function About() {
             icon={Eye}
             label="Our Vision"
             content={aboutContent.vision}
-            color="#2979ff"
+            color="#38bdf8"
             index={0}
           />
           <InfoCard
             icon={Compass}
             label="Our Mission"
             content={aboutContent.mission}
-            color="#00b4d8"
+            color="#10b981"
             index={1}
           />
           <ListCard
             icon={Rocket}
             label="Short-Term Goals"
             items={aboutContent.shortTermGoals}
-            color="#5ea3ff"
+            color="#f59e0b"
             index={2}
           />
           <ListCard
             icon={ListChecks}
             label="Objectives"
             items={aboutContent.objectives}
-            color="#00d4f5"
+            color="#a855f7"
             index={3}
           />
         </div>

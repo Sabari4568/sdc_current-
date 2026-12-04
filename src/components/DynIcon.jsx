@@ -7,7 +7,7 @@ import {
   Monitor, GitBranch, Zap, Palette, GitPullRequest, Cpu,
   Target, Eye, Compass, ListChecks, Code2, BookOpen,
   CheckCircle2, Mail, Phone, MapPin, Send, ExternalLink,
-  ChevronRight, Calendar, Star, Sparkles, Binary, ServerCrash,
+  ChevronRight, Calendar, Star, Sparkles, Binary,
   Network, BrainCircuit, ShieldCheck, GraduationCap, Megaphone, Users2,
   FolderOpen, Brackets,
 } from 'lucide-react';

@@ -4,6 +4,7 @@ import { useInView } from 'react-intersection-observer';
 import { ExternalLink, Code2 } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 import SectionBg from './SectionBg';
+import SpotlightCard from './SpotlightCard';
 import { projects } from '../data';
 import './Projects.css';
 
@@ -24,14 +25,15 @@ function ProjectCard({ project, index }) {
   return (
     <motion.div
       ref={ref}
-      className="project-card"
       initial={{ opacity: 0, y: 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
       whileHover={{ y: -8, transition: { duration: 0.25 } }}
+      style={{ display: 'flex' }}
     >
+      <SpotlightCard className="project-card" spotlightColor={project.color} style={{ width: '100%' }}>
       {/* Project "thumbnail" */}
       <div className="project-card__thumb" style={{ background: projectBgs[index % projectBgs.length] }}>
         <div className="project-card__thumb-inner">
@@ -81,12 +83,18 @@ function ProjectCard({ project, index }) {
       </div>
 
       <div className="project-card__border-glow" style={{ '--c': project.color }} />
+      </SpotlightCard>
     </motion.div>
   );
 }
 
 export default function Projects() {
   const [ref, inView] = useInView({ threshold: 0.05, triggerOnce: true });
+  const [activeTech, setActiveTech] = useState('All');
+
+  const techFilters = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tech))).slice(0, 6)];
+  const filteredProjects =
+    activeTech === 'All' ? projects : projects.filter((p) => p.tech.includes(activeTech));
 
   return (
     <section id="projects" className="section-pad projects">
@@ -112,11 +120,27 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="projects-grid">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
+        {/* Tech stack filter pills */}
+        <div className="projects-filters" role="tablist" aria-label="Filter projects by technology">
+          {techFilters.map((tech) => (
+            <button
+              key={tech}
+              type="button"
+              role="tab"
+              aria-selected={activeTech === tech}
+              className={`projects-filter-btn ${activeTech === tech ? 'projects-filter-btn--active' : ''}`}
+              onClick={() => setActiveTech(tech)}
+            >
+              {tech}
+            </button>
           ))}
         </div>
+
+        <motion.div layout className="projects-grid">
+          {filteredProjects.map((project, i) => (
+            <ProjectCard key={project.id} project={project} index={i} />
+          ))}
+        </motion.div>
       </div>
     </section>
   );

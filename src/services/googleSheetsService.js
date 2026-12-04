@@ -72,7 +72,7 @@ export async function submitMembershipForm(formData) {
     return await postToScript(payload);
   } catch (error) {
     console.error('Google Sheets Error:', error);
-    throw new Error('Network error. Failed to connect to Google Sheets Service.');
+    throw new Error('Network error. Failed to connect to Google Sheets Service.', { cause: error });
   }
 }
 
@@ -106,6 +106,6 @@ export async function submitContactForm(formData) {
     return await postToScript(payload);
   } catch (error) {
     console.error('Google Sheets Error:', error);
-    throw new Error('Network error. Failed to connect to Google Sheets Service.');
+    throw new Error('Network error. Failed to connect to Google Sheets Service.', { cause: error });
   }
 }

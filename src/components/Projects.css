@@ -1,19 +1,62 @@
 .projects {
-  background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
+  background:
+    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(99, 102, 241, 0.09), transparent 70%),
+    linear-gradient(180deg, #090a10 0%, #0c0e16 100%);
   position: relative;
   overflow: hidden;
 }
 
+.projects-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.projects-filter-btn {
+  background: rgba(13, 17, 64, 0.55);
+  border: 1px solid rgba(94, 163, 255, 0.16);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.projects-filter-btn:hover {
+  border-color: rgba(94, 163, 255, 0.45);
+  background: rgba(21, 101, 216, 0.18);
+  transform: translateY(-1px);
+}
+
+.projects-filter-btn--active {
+  background: var(--gradient-accent);
+  border-color: transparent;
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(21, 101, 216, 0.35);
+}
+
 .projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
   gap: 1.5rem;
+}
+
+.projects-grid > * {
+  flex: 0 1 calc((100% - 3rem) / 3);
+  min-width: 280px;
 }
 
 .project-card {
   position: relative;
-  background: rgba(13, 17, 64, 0.6);
-  border: 1px solid rgba(94, 163, 255, 0.1);
+  background: rgba(20, 22, 34, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   overflow: hidden;
   cursor: pointer;
@@ -21,7 +64,7 @@
 }
 
 .project-card:hover {
-  border-color: rgba(94, 163, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .project-card__thumb {
@@ -30,7 +73,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(13, 17, 64, 0.8);
+  background: rgba(14, 16, 26, 0.85);
   overflow: hidden;
 }
 
@@ -170,13 +213,14 @@
 }
 
 @media (max-width: 1024px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .projects-grid > * {
+    flex: 0 1 calc((100% - 1.5rem) / 2);
   }
 }
 
 @media (max-width: 600px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
+  .projects-grid > * {
+    flex: 1 1 100%;
+    min-width: 0;
   }
 }

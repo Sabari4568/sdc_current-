@@ -1,6 +1,8 @@
 /* ─── CONTACT ─────────────────────────────────────────────────────────────── */
 .contact {
-  background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
+  background:
+    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(6, 182, 212, 0.07), transparent 70%),
+    linear-gradient(180deg, #0d0f18 0%, #07080d 100%);
   position: relative;
   overflow: hidden;
   padding: clamp(2.5rem, 5vw, 4rem) 0;
@@ -11,12 +13,14 @@
   padding-bottom: 0;
 }
 
-/* two-column grid */
+/* two-column grid — constrained width so form inputs stay balanced and readable */
 .contact-grid {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
   gap: 1.5rem;
   align-items: stretch;
+  max-width: 980px;
+  margin: 0 auto;
 }
 
 /* ── Info column ── */
@@ -24,8 +28,8 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  background: rgba(13, 17, 64, 0.65);
-  border: 1px solid rgba(94, 163, 255, 0.1);
+  background: rgba(20, 22, 34, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 18px;
   padding: 1.4rem 1.5rem;
 }
@@ -59,13 +63,25 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: rgba(21, 101, 216, 0.1);
-  border: 1px solid rgba(94, 163, 255, 0.14);
-  color: var(--blue-300);
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #38bdf8;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.contact-detail:nth-of-type(2) .contact-detail__icon {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #10b981;
+}
+
+.contact-detail:nth-of-type(3) .contact-detail__icon {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(244, 63, 94, 0.3);
+  color: #f43f5e;
 }
 
 .contact-detail__label {
@@ -121,8 +137,8 @@ a.contact-detail__value:hover { color: var(--blue-300); }
 
 /* ── Form column ── */
 .contact-form-wrap {
-  background: rgba(13, 17, 64, 0.65);
-  border: 1px solid rgba(94, 163, 255, 0.1);
+  background: rgba(20, 22, 34, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 18px;
   padding: 1.5rem;
 }

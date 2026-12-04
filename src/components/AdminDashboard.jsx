@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   LogOut, Search, Plus, Edit2, Trash2, ArrowUp, ArrowDown,
@@ -30,7 +30,7 @@ export default function AdminDashboard() {
   /* ── Team Data ────────────────────────────────────────── */
   const [teamData, setTeamData] = useState(() => {
     const saved = localStorage.getItem('sdc_team_data');
-    if (saved) { try { return JSON.parse(saved); } catch {} }
+    if (saved) { try { return JSON.parse(saved); } catch { /* ignore malformed storage */ } }
     return defaultTeamData;
   });
 

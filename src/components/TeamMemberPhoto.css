@@ -37,7 +37,7 @@
   max-width: none;
   display: block;
   object-fit: cover;
-  object-position: center;
+  object-position: center 20%;
   border-radius: 50%;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -5,6 +5,7 @@ import { Calendar, ChevronRight } from 'lucide-react';
 import { events } from '../data';
 import DynIcon from './DynIcon';
 import SectionBg from './SectionBg';
+import SpotlightCard from './SpotlightCard';
 import './Events.css';
 
 function EventCard({ event, isPast, index }) {
@@ -13,12 +14,17 @@ function EventCard({ event, isPast, index }) {
   return (
     <motion.div
       ref={ref}
-      className={`event-card ${isPast ? 'event-card--past' : ''}`}
       initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      style={{ display: 'flex' }}
     >
+      <SpotlightCard
+        className={`event-card ${isPast ? 'event-card--past' : ''}`}
+        spotlightColor={event.color}
+        style={{ width: '100%' }}
+      >
       <div className="event-card__header">
         {/* Rich icon instead of emoji */}
         <div className="event-card__icon" style={{ '--c': event.color }}>
@@ -40,6 +46,7 @@ function EventCard({ event, isPast, index }) {
         </a>
       )}
       <div className="event-card__glow" style={{ '--c': event.color }} />
+      </SpotlightCard>
     </motion.div>
   );
 }
